@@ -216,6 +216,20 @@
 
         </div>
 
+        <div class="counter-box">
+            <div class="label">
+                Activité des 30 derniers jours
+            </div>
+
+            <div id="activityChart"
+                 style="margin-top: 24px;">
+                —
+            </div>
+
+            <div class="note">
+                Nombre d'appareils actifs par jour
+            </div>
+        </div>
 
         <div class="counter-box">
             <div class="label">
@@ -241,22 +255,6 @@
             </div>
             <div id="deviceTypesStats" class="note">
                 —
-            </div>
-        </div>
-
-
-        <div class="counter-box">
-            <div class="label">
-                Activité des 30 derniers jours
-            </div>
-
-            <div id="activityChart"
-                 style="margin-top: 24px;">
-                —
-            </div>
-
-            <div class="note">
-                Nombre d'appareils actifs par jour
             </div>
         </div>
 
@@ -370,33 +368,132 @@ fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
 
     displayDistribution('countriesStats', data.countries, 'country');
 
-    // VILLES DES APPAREILS ACTIFS
+    // VILLES DES APPAREILS ACTIFS PAR PAYS
     const countriesElement = document.getElementById('countriesStats');
 
     if (countriesElement) {
+
         let citiesElement = document.getElementById('citiesStats');
 
         if (!citiesElement) {
             citiesElement = document.createElement('div');
             citiesElement.id = 'citiesStats';
             citiesElement.className = 'note';
-            citiesElement.style.marginTop = '18px';
+            citiesElement.style.marginTop = '24px';
             countriesElement.after(citiesElement);
         }
 
-        const cities = Array.isArray(data.cities) ? data.cities : [];
+        citiesElement.replaceChildren();
 
-        const cityText = cities.length
-            ? cities.map(function(item) {
-                const name = item.city === 'unknown'
+        const title = document.createElement('strong');
+        title.textContent = 'Villes';
+        citiesElement.appendChild(title);
+
+        const cities = Array.isArray(data.cities)
+            ? data.cities
+            : [];
+
+        const grouped = new Map();
+
+        cities.forEach(function(item) {
+
+            const country = String(item.country || 'unknown');
+
+            if (!grouped.has(country)) {
+                grouped.set(country, []);
+            }
+
+            grouped.get(country).push(item);
+        });
+
+        const grid = document.createElement('div');
+
+        grid.style.cssText =
+            'display:grid;' +
+            'grid-template-columns:repeat(auto-fit,minmax(120px,1fr));' +
+            'gap:18px;' +
+            'margin-top:12px;' +
+            'text-align:left;';
+
+        const countryNames = new Intl.DisplayNames(
+            ['fr'], { type: 'region' }
+        );
+
+        const sortedCountries = [...grouped.entries()]
+            .sort(function(a, b) {
+
+                const total = function(items) {
+                    return items.reduce(function(sum, item) {
+                        return sum + (Number(item.devices) || 0);
+                    }, 0);
+                };
+
+                return total(b[1]) - total(a[1]);
+            });
+
+        sortedCountries.forEach(function(entry) {
+
+            const country = entry[0];
+            const items = entry[1];
+
+            const column = document.createElement('div');
+
+            const heading = document.createElement('div');
+
+            const countryName = /^[A-Z]{2}$/.test(country)
+                ? countryNames.of(country)
+                : 'Pays inconnu';
+
+            heading.textContent = countryName;
+
+            heading.style.cssText =
+                'font-weight:bold;' +
+                'color:#1f3f8f;' +
+                'border-bottom:1px solid #dce2e8;' +
+                'padding-bottom:5px;' +
+                'margin-bottom:6px;';
+
+            column.appendChild(heading);
+
+            items.sort(function(a, b) {
+                return Number(b.devices) - Number(a.devices);
+            });
+
+            items.forEach(function(item) {
+
+                const row = document.createElement('div');
+
+                row.style.cssText =
+                    'display:flex;' +
+                    'justify-content:space-between;' +
+                    'gap:8px;' +
+                    'padding:3px 0;';
+
+                const name = document.createElement('span');
+
+                name.textContent =
+                    !item.city || item.city === 'unknown'
                     ? 'Ville inconnue'
                     : String(item.city);
 
-                return name + ' (' + item.country + ') : ' + item.devices;
-            }).join(' | ')
-            : 'Aucune donnée disponible';
+                const count = document.createElement('strong');
+                count.textContent = item.devices;
 
-        citiesElement.textContent = 'Villes : ' + cityText;
+                row.appendChild(name);
+                row.appendChild(count);
+                column.appendChild(row);
+            });
+
+            grid.appendChild(column);
+        });
+
+        if (cities.length) {
+            citiesElement.appendChild(grid);
+        } else {
+            const empty = document.createElement('div');
+            empty.textContent = 'Aucune donnée disponible';
+            citiesElement.appendChild(empty);
+        }
     }
 
     displayDistribution('languagesStats', data.languages, 'language');
