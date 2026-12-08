@@ -14174,6 +14174,45 @@ if (buttonMode === "image") {
 			] ||
 			ABOUT_SCREEN_TRANSLATIONS.fr;
 
+		const acknowledgmentsTranslations = {
+
+			fr: {
+				mission: "Briser la prison du silence",
+				title: "Remerciements",
+				text: "Je remercie chaleureusement les quatre professionnelles des Hôpitaux universitaires de Genève (HUG) qui ont contribué au développement de VoxHelp par leur expertise, leur disponibilité et leur connaissance des besoins des patients :",
+				speechTherapist: "logopédiste",
+				occupationalTherapist: "ergothérapeute"
+			},
+
+			en: {
+				mission: "Breaking the prison of silence",
+				title: "Acknowledgements",
+				text: "I warmly thank the four healthcare professionals at Geneva University Hospitals (HUG) who contributed to the development of VoxHelp through their expertise, availability and understanding of patients’ needs:",
+				speechTherapist: "speech and language therapist",
+				occupationalTherapist: "occupational therapist"
+			},
+
+			de: {
+				mission: "Das Gefängnis des Schweigens durchbrechen",
+				title: "Danksagung",
+				text: "Mein herzlicher Dank gilt den vier Fachpersonen der Genfer Universitätsspitäler (HUG), die mit ihrer Fachkompetenz, ihrer Verfügbarkeit und ihrem Verständnis für die Bedürfnisse der Patienten zur Entwicklung von VoxHelp beigetragen haben:",
+				speechTherapist: "Logopädin",
+				occupationalTherapist: "Ergotherapeutin"
+			},
+
+			it: {
+				mission: "Spezzare la prigione del silenzio",
+				title: "Ringraziamenti",
+				text: "Ringrazio di cuore le quattro professioniste degli Ospedali universitari di Ginevra (HUG) che hanno contribuito allo sviluppo di VoxHelp con la loro competenza, disponibilità e conoscenza delle esigenze dei pazienti:",
+				speechTherapist: "logopedista",
+				occupationalTherapist: "ergoterapista"
+			}
+
+		};
+
+		const acknowledgments =
+			acknowledgmentsTranslations[caregiverLanguage] ||
+			acknowledgmentsTranslations.fr;
 
 		const textElements = {
 
@@ -14183,97 +14222,118 @@ if (buttonMode === "image") {
 			aboutTitle:
 				translation.title,
 
+			aboutMissionTitle:
+				acknowledgments.mission,
+
 			aboutIntroText:
 				translation.intro,
 
-			aboutFreeText:
-				translation.free,
+			aboutAcknowledgmentsTitle:
+				acknowledgments.title,
 
-			aboutContactText:
-				translation.contact,
+			aboutAcknowledgmentsText:
+				acknowledgments.text,
 
-			shareTitle:
-				translation.shareTitle,
+			aboutRole1:
+				acknowledgments.speechTherapist,
 
-			shareIntroText:
-				translation.shareIntro,
+			aboutRole2:
+				acknowledgments.speechTherapist,
 
-			shareEmailLabel:
-				translation.emailLabel,
-				
-			shareRecipientLanguageLabel:
-				translation.recipientLanguage,
+			aboutRole3:
+				acknowledgments.occupationalTherapist,
 
-			shareButton:
-				translation.shareButton,
+			aboutRole4:
+				acknowledgments.speechTherapist,
 
-			sharePreviewTitle:
-				translation.previewTitle,
+				aboutFreeText:
+					translation.free,
 
-			sharePreviewRecipientLabel:
-				translation.recipient,
+				aboutContactText:
+					translation.contact,
 
-			sharePreviewSubjectLabel:
-				translation.subject,
+				shareTitle:
+					translation.shareTitle,
 
-			sharePreviewMessageLabel:
-				translation.message,
+				shareIntroText:
+					translation.shareIntro,
 
-			shareCopyHelp:
-				translation.copyHelp
-		};
+				shareEmailLabel:
+					translation.emailLabel,
+					
+				shareRecipientLanguageLabel:
+					translation.recipientLanguage,
+
+				shareButton:
+					translation.shareButton,
+
+				sharePreviewTitle:
+					translation.previewTitle,
+
+				sharePreviewRecipientLabel:
+					translation.recipient,
+
+				sharePreviewSubjectLabel:
+					translation.subject,
+
+				sharePreviewMessageLabel:
+					translation.message,
+
+				shareCopyHelp:
+					translation.copyHelp
+			};
 
 
-		Object.entries(
-			textElements
-		).forEach(
-			function(entry) {
+			Object.entries(
+				textElements
+			).forEach(
+				function(entry) {
 
-				const element =
-					document.getElementById(
-						entry[0]
-					);
+					const element =
+						document.getElementById(
+							entry[0]
+						);
 
-				if (element) {
-					element.textContent =
-						entry[1];
+					if (element) {
+						element.textContent =
+							entry[1];
+					}
 				}
+			);
+
+
+			const instructions =
+				document.getElementById(
+					"shareInstructionsText"
+				);
+
+			if (instructions) {
+				instructions.innerHTML =
+					translation.shareInstructions;
 			}
-		);
 
 
-		const instructions =
-			document.getElementById(
-				"shareInstructionsText"
-			);
+			const openButton =
+				document.getElementById(
+					"shareOpenButtonText"
+				);
 
-		if (instructions) {
-			instructions.innerHTML =
-				translation.shareInstructions;
+			if (openButton) {
+				openButton.innerHTML =
+					translation.openButton;
+			}
+
+
+			const emailInput =
+				document.getElementById(
+					"shareEmail"
+				);
+
+			if (emailInput) {
+				emailInput.placeholder =
+					translation.emailPlaceholder;
+			}
 		}
-
-
-		const openButton =
-			document.getElementById(
-				"shareOpenButtonText"
-			);
-
-		if (openButton) {
-			openButton.innerHTML =
-				translation.openButton;
-		}
-
-
-		const emailInput =
-			document.getElementById(
-				"shareEmail"
-			);
-
-		if (emailInput) {
-			emailInput.placeholder =
-				translation.emailPlaceholder;
-		}
-	}
 
 	function updateCaregiverVoiceStatus() {
 
