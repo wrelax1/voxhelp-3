@@ -1,4 +1,4 @@
-const CACHE_NAME = "voxhelp32-c2-p7";
+const CACHE_NAME = "voxhelp32-c2-p8";
 
 const FILES_TO_CACHE = [
     "./",
