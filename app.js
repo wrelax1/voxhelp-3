@@ -182,7 +182,7 @@
 			position: "POSITIONNEMENT",
 			care: "INCONFORT",
 			hygiene: "BESOINS QUOTIDIENS",
-			environment: "AUTOUR DE MOI",
+			environment: "MA CHAMBRE",
 			questions: "QUESTIONS<br>MÉDECIN",
 			careTeam: "ÉQUIPE SOINS",
 			movement: "DÉPLACEMENTS",
@@ -203,7 +203,7 @@
 			position: "POSITIONING",
 			care: "DISCOMFORT",
 			hygiene: "DAILY NEEDS",
-			environment: "AROUND ME",
+			environment: "MY ROOM",
 			questions: "QUESTIONS<br>FOR THE DOCTOR",
 			careTeam: "CARE TEAM",
 			movement: "GETTING AROUND",
@@ -224,7 +224,7 @@
 			position: "POSITIONIERUNG",
 			care: "BESCHWERDEN",
 			hygiene: "ALLTAGSBEDÜRFNISSE",
-			environment: "UM MICH HERUM",
+			environment: "	MEIN ZIMMER",
 			questions: "FRAGEN AN<br>DEN ARZT",
 			careTeam: "BEHANDLUNGSTEAM",
 			movement: "MOBILITÄT",
@@ -245,7 +245,7 @@
 			position: "POSIZIONAMENTO",
 			care: "DISAGIO",
 			hygiene: "BISOGNI QUOTIDIANI",
-			environment: "INTORNO A ME",
+			environment: "LA MIA CAMERA",
 			questions: "DOMANDE<br>AL MEDICO",
 			careTeam: "TEAM CURANTE",
 			movement: "SPOSTAMENTI",
@@ -266,7 +266,7 @@
 			position: "POSICIONAMIENTO",
 			care: "MALESTAR",
 			hygiene: "NECESIDADES COTIDIANAS",
-			environment: "A MI ALREDEDOR",
+			environment: "MI HABITACIÓN",
 			questions: "PREGUNTAS<br>AL MÉDICO",
 			careTeam: "EQUIPO ASISTENCIAL",
 			movement: "DESPLAZAMIENTOS",
@@ -287,7 +287,7 @@
 			position: "POSICIONAMENTO",
 			care: "DESCONFORTO",
 			hygiene: "NECESSIDADES DIÁRIAS",
-			environment: "À MINHA VOLTA",
+			environment: "O MEU QUARTO",
 			questions: "PERGUNTAS<br>AO MÉDICO",
 			careTeam: "EQUIPA DE CUIDADOS",
 			movement: "DESLOCAÇÕES",
@@ -316,7 +316,7 @@
 			position: "POZICIONIMI",
 			care: "PAREHATI",
 			hygiene: "NEVOJAT E PËRDITSHME",
-			environment: "RRETH MEJE",
+			environment: "DHOMA IME",
 			questions: "PYETJE PËR<br>MJEKUN",
 			careTeam: "EKIPI MJEKËSOR",
 			movement: "LËVIZJA",
@@ -337,7 +337,7 @@
 			position: "تغيير الوضعية",
 			care: "انزعاج",
 			hygiene: "الاحتياجات اليومية",
-			environment: "ما حولي",
+			environment: "غرفتي",
 			questions: "أسئلة<br>للطبيب",
 			careTeam: "الفريق الطبي",
 			movement: "التنقل",
@@ -358,7 +358,7 @@
 			position: "PROMJENA POLOŽAJA",
 			care: "NELAGODA",
 			hygiene: "SVAKODNEVNE POTREBE",
-			environment: "OKO MENE",
+			environment: "MOJA SOBA",
 			questions: "PITANJA<br>ZA DOKTORA",
 			careTeam: "MEDICINSKO OSOBLJE",
 			movement: "KRETANJE",
@@ -379,7 +379,7 @@
 			position: "POZİSYON",
 			care: "RAHATSIZLIK",
 			hygiene: "GÜNLÜK İHTİYAÇLAR",
-			environment: "ETRAFIMDA",
+			environment: "ODAM",
 			questions: "DOKTORA<br>SORULAR",
 			careTeam: "SAĞLIK EKİBİ",
 			movement: "HAREKET",
@@ -400,7 +400,7 @@
 			position: "ПОЛОЖЕННЯ ТІЛА",
 			care: "ДИСКОМФОРТ",
 			hygiene: "ЩОДЕННІ ПОТРЕБИ",
-			environment: "НАВКОЛО МЕНЕ",
+			environment: "МОЯ ПАЛАТА",
 			questions: "ЗАПИТАННЯ<br>ЛІКАРЮ",
 			careTeam: "МЕДИЧНИЙ ПЕРСОНАЛ",
 			movement: "ПЕРЕСУВАННЯ",
@@ -421,7 +421,7 @@
 			position: "ПОЛОЖЕНИЕ ТЕЛА",
 			care: "ДИСКОМФОРТ",
 			hygiene: "ЕЖЕДНЕВНЫЕ ПОТРЕБНОСТИ",
-			environment: "ВОКРУГ МЕНЯ",
+			environment: "МОЯ ПАЛАТА",
 			questions: "ВОПРОСЫ<br>ВРАЧУ",
 			careTeam: "МЕДПЕРСОНАЛ",
 			movement: "ПЕРЕДВИЖЕНИЕ",
@@ -7619,7 +7619,7 @@ Object.assign(QUESTIONS_TRANSLATIONS, {
 
 		fr: {
 
-			title: "Autour de moi",
+			title: "Ma chambre",
 
 			closeDoor: {
 				label: "FERMEZ<br>LA PORTE",
@@ -7695,7 +7695,7 @@ Object.assign(QUESTIONS_TRANSLATIONS, {
 
 		en: {
 
-			title: "Environment",
+			title: "My room",
 
 			closeDoor: {
 				label: "CLOSE<br>THE DOOR",
@@ -7771,7 +7771,7 @@ Object.assign(QUESTIONS_TRANSLATIONS, {
 
 		de: {
 
-			title: "Umgebung",
+			title: "Mein Zimmer",
 
 			closeDoor: {
 				label: "TÜR<br>SCHLIESSEN",
@@ -7847,7 +7847,7 @@ Object.assign(QUESTIONS_TRANSLATIONS, {
 
 		it: {
 
-			title: "Ambiente",
+			title: "La mia camera",
 
 			closeDoor: {
 				label: "CHIUDETE<br>LA PORTA",
@@ -7923,7 +7923,7 @@ Object.assign(QUESTIONS_TRANSLATIONS, {
 
 		es: {
 
-			title: "Entorno",
+			title: "Mi habitación",
 
 			closeDoor: {
 				label: "CIERRE<br>LA PUERTA"
@@ -7985,7 +7985,7 @@ Object.assign(QUESTIONS_TRANSLATIONS, {
 
 		pt: {
 
-			title: "Ambiente",
+			title: "O meu quarto",
 
 			closeDoor: {
 				label: "FECHE<br>A PORTA"
@@ -8054,7 +8054,7 @@ Object.assign(QUESTIONS_TRANSLATIONS, {
 Object.assign(ENVIRONMENT_TRANSLATIONS, {
 
     sq: {
-        title: "Mjedisi",
+        title: "Dhoma ime",
         closeDoor: { label: "MBYLLNI<br>DERËN" },
         openDoor: { label: "HAPNI<br>DERËN" },
         closeCurtains: { label: "MBYLLNI<br>PERDET" },
@@ -8072,7 +8072,7 @@ Object.assign(ENVIRONMENT_TRANSLATIONS, {
     },
 
     ar: {
-        title: "المحيط",
+        title: "غرفتي",
         closeDoor: { label: "أغلقوا<br>الباب" },
         openDoor: { label: "افتحوا<br>الباب" },
         closeCurtains: { label: "أغلقوا<br>الستائر" },
@@ -8090,7 +8090,7 @@ Object.assign(ENVIRONMENT_TRANSLATIONS, {
     },
 
     bs: {
-        title: "Okruženje",
+        title: "Moja soba",
         closeDoor: { label: "ZATVORITE<br>VRATA" },
         openDoor: { label: "OTVORITE<br>VRATA" },
         closeCurtains: { label: "ZATVORITE<br>ZAVJESE" },
@@ -8108,7 +8108,7 @@ Object.assign(ENVIRONMENT_TRANSLATIONS, {
     },
 
     tr: {
-        title: "Çevre",
+        title: "Odam",
         closeDoor: { label: "KAPIYI<br>KAPATIN" },
         openDoor: { label: "KAPIYI<br>AÇIN" },
         closeCurtains: { label: "PERDELERİ<br>KAPATIN" },
@@ -8126,7 +8126,7 @@ Object.assign(ENVIRONMENT_TRANSLATIONS, {
     },
 
     uk: {
-        title: "Оточення",
+        title: "Моя палата",
         closeDoor: { label: "ЗАЧИНІТЬ<br>ДВЕРІ" },
         openDoor: { label: "ВІДЧИНІТЬ<br>ДВЕРІ" },
         closeCurtains: { label: "ЗАКРИЙТЕ<br>ШТОРИ" },
@@ -8144,7 +8144,7 @@ Object.assign(ENVIRONMENT_TRANSLATIONS, {
     },
 
     ru: {
-        title: "Окружение",
+        title: "Моя палата",
         closeDoor: { label: "ЗАКРОЙТЕ<br>ДВЕРЬ" },
         openDoor: { label: "ОТКРОЙТЕ<br>ДВЕРЬ" },
         closeCurtains: { label: "ЗАКРОЙТЕ<br>ШТОРЫ" },
