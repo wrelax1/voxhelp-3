@@ -10,6 +10,32 @@
 
     <title>VoxHelp</title>
 
+	<script>
+		(async function () {
+			const target = "https://wrelax1.github.io/voxhelp-3/";
+			const controller = new AbortController();
+
+			const timeout = setTimeout(function () {
+				controller.abort();
+			}, 3000);
+
+			try {
+				const response = await fetch(target, {
+					cache: "no-store",
+					signal: controller.signal
+				});
+
+				if (response.ok) {
+					window.location.replace(target);
+				}
+			} catch (error) {
+				// Conserver VoxHelp en cas de connexion indisponible.
+			} finally {
+				clearTimeout(timeout);
+			}
+		})();
+	</script>
+
 	<link rel="manifest" href="manifest.json">
 	
 	<link rel="apple-touch-icon" href="icon-192.png">
