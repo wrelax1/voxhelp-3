@@ -333,6 +333,24 @@ button:focus-visible {
     object-fit: contain;
 }
 
+/* =========================================
+   ALIMENTATION / LOISIRS
+   ========================================= */
+
+#foodCategoryButtons button,
+#leisureCategoryButtons button,
+#foodLeisureDetailButtons button {
+    overflow-wrap: anywhere;
+}
+
+#foodCategoryButtons button:has(> .button-pictogram),
+#leisureCategoryButtons button:has(> .button-pictogram),
+#foodLeisureDetailButtons button:has(> .button-pictogram) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 #positionScreen .phrase-buttons button {
     min-height: clamp(76px, 10vh, 100px);
 }

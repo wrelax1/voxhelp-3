@@ -1,4 +1,4 @@
-	const APP_VERSION = "3.2";
+	const APP_VERSION = "3.3";
 
 	const LANGUAGE_STORAGE_KEYS = {
 		patient: "maVoixPatientLanguage",
@@ -46,6 +46,1488 @@
 		tr: "tr-TR",
 		uk: "uk-UA",
 		ru: "ru-RU",
+	};
+
+
+	/* =========================================
+	   ALIMENTATION / LOISIRS — PICTOGRAMMES
+	   ========================================= */
+
+	const FOOD_LEISURE_PICTOGRAM_BASE = "pictogrammes/alimentation-loisirs/";
+
+	const FOOD_LEISURE_CATEGORIES = {
+		food: {
+			feculents: [
+				"pain", "pates", "riz", "pommes_de_terre",
+				"puree", "cereales", "biscottes", "lentilles"
+			],
+			legumes: [
+				"carottes", "tomates", "salade", "haricots_verts",
+				"courgettes", "brocolis", "epinards", "petits_pois"
+			],
+			fruits: [
+				"pomme", "banane", "orange", "poire",
+				"fraise", "raisin", "peche", "melon"
+			],
+			viandes: [
+				"poulet", "boeuf", "porc", "jambon",
+				"saucisse", "poisson", "crevettes", "oeufs"
+			],
+			laitiers: [
+				"lait", "yogourt", "fromage", "beurre",
+				"creme", "sere", "fromage_blanc", "lait_vegetal"
+			],
+			desserts: [
+				"gateau", "glace", "chocolat", "bonbons",
+				"tarte", "biscuits", "compote", "creme_dessert"
+			],
+			boissons: [
+				"eau_plate", "eau_gazeuse", "jus_de_fruits", "cafe",
+				"the", "chocolat_chaud", "biere", "vin"
+			],
+			plats: [
+				"petit_dejeuner", "repas_de_midi", "repas_du_soir", "soupe",
+				"sandwich", "pizza", "plat_vegetarien", "plat_du_jour"
+			]
+		},
+		leisure: {
+			lecture: [
+				"livre", "magazine", "journal", "ecrire",
+				"livre_audio", "bande_dessinee"
+			],
+			musique: [
+				"ecouter_musique", "radio", "chanter", "concert",
+				"jouer_instrument", "danser"
+			],
+			cinema: [
+				"film", "serie", "documentaire", "actualites",
+				"sport", "emission_tv", "cinema"
+			],
+			jeux: [
+				"jeux_video", "sudoku", "echecs", "jeux_de_cartes",
+				"jeux_de_societe", "puzzle", "mots_croises", "jeu_de_dames"
+			],
+			creatif: [
+				"dessiner", "peindre", "cuisiner", "poterie",
+				"tricot", "couture", "bricolage", "photographie"
+			],
+			pleinair: [
+				"se_promener", "velo", "randonnee", "observer_nature",
+				"jardiner", "peche", "se_reposer", "mediter"
+			],
+			social: [
+				"restaurant", "cafe", "musee", "theatre",
+				"amis", "famille", "discuter", "voyager"
+			],
+			numerique: [
+				"telephone", "tablette", "internet", "emails",
+				"messages", "appels_video", "photos", "reseaux_sociaux"
+			]
+		}
+	};
+
+
+	/* =========================================
+	   ALIMENTATION / LOISIRS — TRADUCTIONS DES MENUS
+	   ========================================= */
+
+	const FOOD_LEISURE_MENU_TRANSLATIONS = {
+		fr: {
+			food: "Alimentation", leisure: "Loisirs",
+			feculents: "Féculents", legumes: "Légumes", fruits: "Fruits",
+			viandes: "Viande, poisson et œufs", laitiers: "Produits laitiers",
+			desserts: "Desserts", boissons: "Boissons", plats: "Plats et repas",
+			lecture: "Lecture et écriture", musique: "Musique",
+			cinema: "Télévision et cinéma", jeux: "Jeux", creatif: "Activités créatives",
+			pleinair: "Plein air et détente", social: "Vie sociale",
+			numerique: "Activités numériques"
+		},
+		en: {
+			food: "Food and drink", leisure: "Leisure",
+			feculents: "Starchy foods", legumes: "Vegetables", fruits: "Fruit",
+			viandes: "Meat, fish and eggs", laitiers: "Dairy products",
+			desserts: "Desserts", boissons: "Drinks", plats: "Dishes and meals",
+			lecture: "Reading and writing", musique: "Music",
+			cinema: "TV and cinema", jeux: "Games", creatif: "Creative activities",
+			pleinair: "Outdoors and relaxation", social: "Social life",
+			numerique: "Digital activities"
+		},
+		de: {
+			food: "Essen und Trinken", leisure: "Freizeit",
+			feculents: "Stärkehaltige Lebensmittel", legumes: "Gemüse", fruits: "Obst",
+			viandes: "Fleisch, Fisch und Eier", laitiers: "Milchprodukte",
+			desserts: "Desserts", boissons: "Getränke", plats: "Gerichte und Mahlzeiten",
+			lecture: "Lesen und Schreiben", musique: "Musik",
+			cinema: "Fernsehen und Kino", jeux: "Spiele", creatif: "Kreative Aktivitäten",
+			pleinair: "Draußen und Entspannung", social: "Soziales Leben",
+			numerique: "Digitale Aktivitäten"
+		},
+		it: {
+			food: "Alimentazione", leisure: "Tempo libero",
+			feculents: "Alimenti amidacei", legumes: "Verdure", fruits: "Frutta",
+			viandes: "Carne, pesce e uova", laitiers: "Latticini",
+			desserts: "Dolci", boissons: "Bevande", plats: "Piatti e pasti",
+			lecture: "Lettura e scrittura", musique: "Musica",
+			cinema: "Televisione e cinema", jeux: "Giochi", creatif: "Attività creative",
+			pleinair: "Aria aperta e relax", social: "Vita sociale",
+			numerique: "Attività digitali"
+		},
+		es: {
+			food: "Alimentación", leisure: "Ocio",
+			feculents: "Alimentos ricos en almidón", legumes: "Verduras", fruits: "Frutas",
+			viandes: "Carne, pescado y huevos", laitiers: "Productos lácteos",
+			desserts: "Postres", boissons: "Bebidas", plats: "Platos y comidas",
+			lecture: "Lectura y escritura", musique: "Música",
+			cinema: "Televisión y cine", jeux: "Juegos", creatif: "Actividades creativas",
+			pleinair: "Aire libre y relajación", social: "Vida social",
+			numerique: "Actividades digitales"
+		},
+		pt: {
+			food: "Alimentação", leisure: "Lazer",
+			feculents: "Alimentos ricos em amido", legumes: "Legumes e verduras", fruits: "Fruta",
+			viandes: "Carne, peixe e ovos", laitiers: "Laticínios",
+			desserts: "Sobremesas", boissons: "Bebidas", plats: "Pratos e refeições",
+			lecture: "Leitura e escrita", musique: "Música",
+			cinema: "Televisão e cinema", jeux: "Jogos", creatif: "Atividades criativas",
+			pleinair: "Ar livre e descanso", social: "Vida social",
+			numerique: "Atividades digitais"
+		},
+		sq: {
+			food: "Ushqimi", leisure: "Koha e lirë",
+			feculents: "Ushqime me niseshte", legumes: "Perime", fruits: "Fruta",
+			viandes: "Mish, peshk dhe vezë", laitiers: "Produkte qumështi",
+			desserts: "Ëmbëlsira", boissons: "Pije", plats: "Gatime dhe vakte",
+			lecture: "Lexim dhe shkrim", musique: "Muzikë",
+			cinema: "Televizion dhe kinema", jeux: "Lojëra", creatif: "Aktivitete krijuese",
+			pleinair: "Ajër i pastër dhe çlodhje", social: "Jeta shoqërore",
+			numerique: "Aktivitete digjitale"
+		},
+		ar: {
+			food: "الطعام والشراب", leisure: "الترفيه",
+			feculents: "النشويات", legumes: "الخضروات", fruits: "الفواكه",
+			viandes: "اللحوم والأسماك والبيض", laitiers: "منتجات الألبان",
+			desserts: "الحلويات", boissons: "المشروبات", plats: "الأطباق والوجبات",
+			lecture: "القراءة والكتابة", musique: "الموسيقى",
+			cinema: "التلفزيون والسينما", jeux: "الألعاب", creatif: "أنشطة إبداعية",
+			pleinair: "الهواء الطلق والاسترخاء", social: "الحياة الاجتماعية",
+			numerique: "أنشطة رقمية"
+		},
+		bs: {
+			food: "Hrana i piće", leisure: "Slobodno vrijeme",
+			feculents: "Namirnice bogate škrobom", legumes: "Povrće", fruits: "Voće",
+			viandes: "Meso, riba i jaja", laitiers: "Mliječni proizvodi",
+			desserts: "Deserti", boissons: "Pića", plats: "Jela i obroci",
+			lecture: "Čitanje i pisanje", musique: "Muzika",
+			cinema: "Televizija i kino", jeux: "Igre", creatif: "Kreativne aktivnosti",
+			pleinair: "Boravak na otvorenom i odmor", social: "Društveni život",
+			numerique: "Digitalne aktivnosti"
+		},
+		tr: {
+			food: "Yeme ve içme", leisure: "Boş zaman",
+			feculents: "Nişastalı yiyecekler", legumes: "Sebzeler", fruits: "Meyveler",
+			viandes: "Et, balık ve yumurta", laitiers: "Süt ürünleri",
+			desserts: "Tatlılar", boissons: "İçecekler", plats: "Yemekler ve öğünler",
+			lecture: "Okuma ve yazma", musique: "Müzik",
+			cinema: "Televizyon ve sinema", jeux: "Oyunlar", creatif: "Yaratıcı etkinlikler",
+			pleinair: "Açık hava ve dinlenme", social: "Sosyal yaşam",
+			numerique: "Dijital etkinlikler"
+		},
+		uk: {
+			food: "Харчування", leisure: "Дозвілля",
+			feculents: "Крохмалисті продукти", legumes: "Овочі", fruits: "Фрукти",
+			viandes: "М’ясо, риба та яйця", laitiers: "Молочні продукти",
+			desserts: "Десерти", boissons: "Напої", plats: "Страви та прийоми їжі",
+			lecture: "Читання та письмо", musique: "Музика",
+			cinema: "Телебачення та кіно", jeux: "Ігри", creatif: "Творчі заняття",
+			pleinair: "Свіже повітря та відпочинок", social: "Соціальне життя",
+			numerique: "Цифрові заняття"
+		},
+		ru: {
+			food: "Питание", leisure: "Досуг",
+			feculents: "Крахмалистые продукты", legumes: "Овощи", fruits: "Фрукты",
+			viandes: "Мясо, рыба и яйца", laitiers: "Молочные продукты",
+			desserts: "Десерты", boissons: "Напитки", plats: "Блюда и приёмы пищи",
+			lecture: "Чтение и письмо", musique: "Музыка",
+			cinema: "Телевидение и кино", jeux: "Игры", creatif: "Творческие занятия",
+			pleinair: "Свежий воздух и отдых", social: "Общение",
+			numerique: "Цифровые занятия"
+		}
+	};
+
+	/* =========================================
+	   ALIMENTATION — LIBELLÉS ET VOCALISATION
+	   ========================================= */
+
+	const FOOD_ITEM_TRANSLATIONS = {
+		feculents: {
+			pain: {
+				label: {
+					fr: "Pain", en: "Bread", de: "Brot", it: "Pane",
+					es: "Pan", pt: "Pão", sq: "Bukë", ar: "خبز",
+					bs: "Hljeb", tr: "Ekmek", uk: "Хліб", ru: "Хлеб"
+				},
+				speech: {
+					fr: "Je voudrais du pain.", en: "I would like some bread.", de: "Ich möchte Brot.", it: "Vorrei del pane."
+				}
+			},
+			pates: {
+				label: {
+					fr: "Pâtes", en: "Pasta", de: "Nudeln", it: "Pasta",
+					es: "Pasta", pt: "Massa", sq: "Makarona", ar: "معكرونة",
+					bs: "Tjestenina", tr: "Makarna", uk: "Макарони", ru: "Макароны"
+				},
+				speech: {
+					fr: "Je voudrais des pâtes.", en: "I would like some pasta.", de: "Ich möchte Nudeln.", it: "Vorrei della pasta."
+				}
+			},
+			riz: {
+				label: {
+					fr: "Riz", en: "Rice", de: "Reis", it: "Riso",
+					es: "Arroz", pt: "Arroz", sq: "Oriz", ar: "أرز",
+					bs: "Riža", tr: "Pirinç", uk: "Рис", ru: "Рис"
+				},
+				speech: {
+					fr: "Je voudrais du riz.", en: "I would like some rice.", de: "Ich möchte Reis.", it: "Vorrei del riso."
+				}
+			},
+			pommes_de_terre: {
+				label: {
+					fr: "Pommes de terre", en: "Potatoes", de: "Kartoffeln", it: "Patate",
+					es: "Patatas", pt: "Batatas", sq: "Patate", ar: "بطاطس",
+					bs: "Krompir", tr: "Patates", uk: "Картопля", ru: "Картофель"
+				},
+				speech: {
+					fr: "Je voudrais des pommes de terre.", en: "I would like some potatoes.", de: "Ich möchte Kartoffeln.", it: "Vorrei delle patate."
+				}
+			},
+			puree: {
+				label: {
+					fr: "Purée", en: "Mashed potatoes", de: "Kartoffelpüree", it: "Purè di patate",
+					es: "Puré de patatas", pt: "Puré de batata", sq: "Pure patatesh", ar: "بطاطس مهروسة",
+					bs: "Pire krompir", tr: "Patates püresi", uk: "Картопляне пюре", ru: "Картофельное пюре"
+				},
+				speech: {
+					fr: "Je voudrais de la purée de pommes de terre.", en: "I would like some mashed potatoes.", de: "Ich möchte Kartoffelpüree.", it: "Vorrei del purè di patate."
+				}
+			},
+			cereales: {
+				label: {
+					fr: "Céréales", en: "Breakfast cereals", de: "Frühstücksflocken", it: "Cereali",
+					es: "Cereales", pt: "Cereais", sq: "Drithëra mëngjesi", ar: "حبوب الإفطار",
+					bs: "Žitarice za doručak", tr: "Kahvaltılık gevrek", uk: "Сухі сніданки", ru: "Хлопья для завтрака"
+				},
+				speech: {
+					fr: "Je voudrais des céréales.", en: "I would like some breakfast cereal.", de: "Ich möchte Frühstücksflocken.", it: "Vorrei dei cereali."
+				}
+			},
+			biscottes: {
+				label: {
+					fr: "Biscottes", en: "Rusks", de: "Zwieback", it: "Fette biscottate",
+					es: "Biscotes", pt: "Tostas", sq: "Bukë e thekur e thatë", ar: "بقسماط",
+					bs: "Dvopek", tr: "Peksimet", uk: "Сухарі", ru: "Сухари"
+				},
+				speech: {
+					fr: "Je voudrais des biscottes.", en: "I would like some rusks.", de: "Ich möchte Zwieback.", it: "Vorrei delle fette biscottate."
+				}
+			},
+			lentilles: {
+				label: {
+					fr: "Lentilles", en: "Lentils", de: "Linsen", it: "Lenticchie",
+					es: "Lentejas", pt: "Lentilhas", sq: "Thjerrëza", ar: "عدس",
+					bs: "Leća", tr: "Mercimek", uk: "Сочевиця", ru: "Чечевица"
+				},
+				speech: {
+					fr: "Je voudrais des lentilles.", en: "I would like some lentils.", de: "Ich möchte Linsen.", it: "Vorrei delle lenticchie."
+				}
+			}
+		},
+		legumes: {
+			carottes: {
+				label: {
+					fr: "Carottes", en: "Carrots", de: "Karotten", it: "Carote",
+					es: "Zanahorias", pt: "Cenouras", sq: "Karota", ar: "جزر",
+					bs: "Mrkva", tr: "Havuç", uk: "Морква", ru: "Морковь"
+				},
+				speech: {
+					fr: "Je voudrais des carottes.", en: "I would like some carrots.", de: "Ich möchte Karotten.", it: "Vorrei delle carote."
+				}
+			},
+			tomates: {
+				label: {
+					fr: "Tomates", en: "Tomatoes", de: "Tomaten", it: "Pomodori",
+					es: "Tomates", pt: "Tomates", sq: "Domate", ar: "طماطم",
+					bs: "Paradajz", tr: "Domates", uk: "Помідори", ru: "Помидоры"
+				},
+				speech: {
+					fr: "Je voudrais des tomates.", en: "I would like some tomatoes.", de: "Ich möchte Tomaten.", it: "Vorrei dei pomodori."
+				}
+			},
+			salade: {
+				label: {
+					fr: "Salade", en: "Salad", de: "Salat", it: "Insalata",
+					es: "Ensalada", pt: "Salada", sq: "Sallatë", ar: "سلطة",
+					bs: "Salata", tr: "Salata", uk: "Салат", ru: "Салат"
+				},
+				speech: {
+					fr: "Je voudrais de la salade.", en: "I would like some salad.", de: "Ich möchte Salat.", it: "Vorrei dell’insalata."
+				}
+			},
+			haricots_verts: {
+				label: {
+					fr: "Haricots verts", en: "Green beans", de: "Grüne Bohnen", it: "Fagiolini",
+					es: "Judías verdes", pt: "Feijão-verde", sq: "Bishtaja", ar: "فاصوليا خضراء",
+					bs: "Mahune", tr: "Taze fasulye", uk: "Стручкова квасоля", ru: "Стручковая фасоль"
+				},
+				speech: {
+					fr: "Je voudrais des haricots verts.", en: "I would like some green beans.", de: "Ich möchte grüne Bohnen.", it: "Vorrei dei fagiolini."
+				}
+			},
+			courgettes: {
+				label: {
+					fr: "Courgettes", en: "Courgettes", de: "Zucchini", it: "Zucchine",
+					es: "Calabacines", pt: "Curgetes", sq: "Kungulleshka", ar: "كوسا",
+					bs: "Tikvice", tr: "Kabak", uk: "Кабачки", ru: "Кабачки"
+				},
+				speech: {
+					fr: "Je voudrais des courgettes.", en: "I would like some courgettes.", de: "Ich möchte Zucchini.", it: "Vorrei delle zucchine."
+				}
+			},
+			brocolis: {
+				label: {
+					fr: "Brocolis", en: "Broccoli", de: "Brokkoli", it: "Broccoli",
+					es: "Brócoli", pt: "Brócolos", sq: "Brokoli", ar: "بروكلي",
+					bs: "Brokula", tr: "Brokoli", uk: "Броколі", ru: "Брокколи"
+				},
+				speech: {
+					fr: "Je voudrais des brocolis.", en: "I would like some broccoli.", de: "Ich möchte Brokkoli.", it: "Vorrei dei broccoli."
+				}
+			},
+			epinards: {
+				label: {
+					fr: "Épinards", en: "Spinach", de: "Spinat", it: "Spinaci",
+					es: "Espinacas", pt: "Espinafres", sq: "Spinaq", ar: "سبانخ",
+					bs: "Špinat", tr: "Ispanak", uk: "Шпинат", ru: "Шпинат"
+				},
+				speech: {
+					fr: "Je voudrais des épinards.", en: "I would like some spinach.", de: "Ich möchte Spinat.", it: "Vorrei degli spinaci."
+				}
+			},
+			petits_pois: {
+				label: {
+					fr: "Petits pois", en: "Peas", de: "Erbsen", it: "Piselli",
+					es: "Guisantes", pt: "Ervilhas", sq: "Bizele", ar: "بازلاء",
+					bs: "Grašak", tr: "Bezelye", uk: "Горошок", ru: "Зелёный горошек"
+				},
+				speech: {
+					fr: "Je voudrais des petits pois.", en: "I would like some peas.", de: "Ich möchte Erbsen.", it: "Vorrei dei piselli."
+				}
+			}
+		},
+		fruits: {
+			pomme: {
+				label: {
+					fr: "Pomme", en: "Apple", de: "Apfel", it: "Mela",
+					es: "Manzana", pt: "Maçã", sq: "Mollë", ar: "تفاحة",
+					bs: "Jabuka", tr: "Elma", uk: "Яблуко", ru: "Яблоко"
+				},
+				speech: {
+					fr: "Je voudrais une pomme.", en: "I would like an apple.", de: "Ich möchte einen Apfel.", it: "Vorrei una mela."
+				}
+			},
+			banane: {
+				label: {
+					fr: "Banane", en: "Banana", de: "Banane", it: "Banana",
+					es: "Plátano", pt: "Banana", sq: "Banane", ar: "موزة",
+					bs: "Banana", tr: "Muz", uk: "Банан", ru: "Банан"
+				},
+				speech: {
+					fr: "Je voudrais une banane.", en: "I would like a banana.", de: "Ich möchte eine Banane.", it: "Vorrei una banana."
+				}
+			},
+			orange: {
+				label: {
+					fr: "Orange", en: "Orange", de: "Orange", it: "Arancia",
+					es: "Naranja", pt: "Laranja", sq: "Portokall", ar: "برتقالة",
+					bs: "Narandža", tr: "Portakal", uk: "Апельсин", ru: "Апельсин"
+				},
+				speech: {
+					fr: "Je voudrais une orange.", en: "I would like an orange.", de: "Ich möchte eine Orange.", it: "Vorrei un’arancia."
+				}
+			},
+			poire: {
+				label: {
+					fr: "Poire", en: "Pear", de: "Birne", it: "Pera",
+					es: "Pera", pt: "Pera", sq: "Dardhë", ar: "كمثرى",
+					bs: "Kruška", tr: "Armut", uk: "Груша", ru: "Груша"
+				},
+				speech: {
+					fr: "Je voudrais une poire.", en: "I would like a pear.", de: "Ich möchte eine Birne.", it: "Vorrei una pera."
+				}
+			},
+			fraise: {
+				label: {
+					fr: "Fraise", en: "Strawberry", de: "Erdbeere", it: "Fragola",
+					es: "Fresa", pt: "Morango", sq: "Luleshtrydhe", ar: "فراولة",
+					bs: "Jagoda", tr: "Çilek", uk: "Полуниця", ru: "Клубника"
+				},
+				speech: {
+					fr: "Je voudrais des fraises.", en: "I would like some strawberries.", de: "Ich möchte Erdbeeren.", it: "Vorrei delle fragole."
+				}
+			},
+			raisin: {
+				label: {
+					fr: "Raisin", en: "Grapes", de: "Weintrauben", it: "Uva",
+					es: "Uvas", pt: "Uvas", sq: "Rrush", ar: "عنب",
+					bs: "Grožđe", tr: "Üzüm", uk: "Виноград", ru: "Виноград"
+				},
+				speech: {
+					fr: "Je voudrais du raisin.", en: "I would like some grapes.", de: "Ich möchte Weintrauben.", it: "Vorrei dell’uva."
+				}
+			},
+			peche: {
+				label: {
+					fr: "Pêche", en: "Peach", de: "Pfirsich", it: "Pesca",
+					es: "Melocotón", pt: "Pêssego", sq: "Pjeshkë", ar: "خوخ",
+					bs: "Breskva", tr: "Şeftali", uk: "Персик", ru: "Персик"
+				},
+				speech: {
+					fr: "Je voudrais une pêche.", en: "I would like a peach.", de: "Ich möchte einen Pfirsich.", it: "Vorrei una pesca."
+				}
+			},
+			melon: {
+				label: {
+					fr: "Melon", en: "Melon", de: "Melone", it: "Melone",
+					es: "Melón", pt: "Melão", sq: "Pjepër", ar: "شمام",
+					bs: "Dinja", tr: "Kavun", uk: "Диня", ru: "Дыня"
+				},
+				speech: {
+					fr: "Je voudrais du melon.", en: "I would like some melon.", de: "Ich möchte Melone.", it: "Vorrei del melone."
+				}
+			}
+		},
+		viandes: {
+			poulet: {
+				label: {
+					fr: "Poulet", en: "Chicken", de: "Hähnchen", it: "Pollo",
+					es: "Pollo", pt: "Frango", sq: "Mish pule", ar: "دجاج",
+					bs: "Piletina", tr: "Tavuk", uk: "Курятина", ru: "Курица"
+				},
+				speech: {
+					fr: "Je voudrais du poulet.", en: "I would like some chicken.", de: "Ich möchte Hähnchen.", it: "Vorrei del pollo."
+				}
+			},
+			boeuf: {
+				label: {
+					fr: "Bœuf", en: "Beef", de: "Rindfleisch", it: "Manzo",
+					es: "Carne de vacuno", pt: "Carne de vaca", sq: "Mish viçi", ar: "لحم بقري",
+					bs: "Govedina", tr: "Dana eti", uk: "Яловичина", ru: "Говядина"
+				},
+				speech: {
+					fr: "Je voudrais du bœuf.", en: "I would like some beef.", de: "Ich möchte Rindfleisch.", it: "Vorrei del manzo."
+				}
+			},
+			porc: {
+				label: {
+					fr: "Porc", en: "Pork", de: "Schweinefleisch", it: "Maiale",
+					es: "Cerdo", pt: "Carne de porco", sq: "Mish derri", ar: "لحم خنزير",
+					bs: "Svinjetina", tr: "Domuz eti", uk: "Свинина", ru: "Свинина"
+				},
+				speech: {
+					fr: "Je voudrais du porc.", en: "I would like some pork.", de: "Ich möchte Schweinefleisch.", it: "Vorrei della carne di maiale."
+				}
+			},
+			jambon: {
+				label: {
+					fr: "Jambon", en: "Ham", de: "Schinken", it: "Prosciutto",
+					es: "Jamón", pt: "Fiambre", sq: "Proshutë", ar: "لحم خنزير (هام)",
+					bs: "Šunka", tr: "Jambon", uk: "Шинка", ru: "Ветчина"
+				},
+				speech: {
+					fr: "Je voudrais du jambon.", en: "I would like some ham.", de: "Ich möchte Schinken.", it: "Vorrei del prosciutto."
+				}
+			},
+			saucisse: {
+				label: {
+					fr: "Saucisse", en: "Sausage", de: "Wurst", it: "Salsiccia",
+					es: "Salchicha", pt: "Salsicha", sq: "Salsiçe", ar: "نقانق",
+					bs: "Kobasica", tr: "Sosis", uk: "Ковбаска", ru: "Сосиска"
+				},
+				speech: {
+					fr: "Je voudrais une saucisse.", en: "I would like a sausage.", de: "Ich möchte eine Wurst.", it: "Vorrei una salsiccia."
+				}
+			},
+			poisson: {
+				label: {
+					fr: "Poisson", en: "Fish", de: "Fisch", it: "Pesce",
+					es: "Pescado", pt: "Peixe", sq: "Peshk", ar: "سمك",
+					bs: "Riba", tr: "Balık", uk: "Риба", ru: "Рыба"
+				},
+				speech: {
+					fr: "Je voudrais du poisson.", en: "I would like some fish.", de: "Ich möchte Fisch.", it: "Vorrei del pesce."
+				}
+			},
+			crevettes: {
+				label: {
+					fr: "Crevettes", en: "Prawns", de: "Garnelen", it: "Gamberetti",
+					es: "Gambas", pt: "Camarões", sq: "Karkaleca deti", ar: "روبيان",
+					bs: "Kozice", tr: "Karides", uk: "Креветки", ru: "Креветки"
+				},
+				speech: {
+					fr: "Je voudrais des crevettes.", en: "I would like some prawns.", de: "Ich möchte Garnelen.", it: "Vorrei dei gamberetti."
+				}
+			},
+			oeufs: {
+				label: {
+					fr: "Œufs", en: "Eggs", de: "Eier", it: "Uova",
+					es: "Huevos", pt: "Ovos", sq: "Vezë", ar: "بيض",
+					bs: "Jaja", tr: "Yumurta", uk: "Яйця", ru: "Яйца"
+				},
+				speech: {
+					fr: "Je voudrais des œufs.", en: "I would like some eggs.", de: "Ich möchte Eier.", it: "Vorrei delle uova."
+				}
+			}
+		},
+		laitiers: {
+			lait: {
+				label: {
+					fr: "Lait", en: "Milk", de: "Milch", it: "Latte",
+					es: "Leche", pt: "Leite", sq: "Qumësht", ar: "حليب",
+					bs: "Mlijeko", tr: "Süt", uk: "Молоко", ru: "Молоко"
+				},
+				speech: {
+					fr: "Je voudrais du lait.", en: "I would like some milk.", de: "Ich möchte Milch.", it: "Vorrei del latte."
+				}
+			},
+			yogourt: {
+				label: {
+					fr: "Yogourt", en: "Yoghurt", de: "Joghurt", it: "Yogurt",
+					es: "Yogur", pt: "Iogurte", sq: "Kos", ar: "زبادي",
+					bs: "Jogurt", tr: "Yoğurt", uk: "Йогурт", ru: "Йогурт"
+				},
+				speech: {
+					fr: "Je voudrais un yogourt.", en: "I would like some yoghurt.", de: "Ich möchte einen Joghurt.", it: "Vorrei uno yogurt."
+				}
+			},
+			fromage: {
+				label: {
+					fr: "Fromage", en: "Cheese", de: "Käse", it: "Formaggio",
+					es: "Queso", pt: "Queijo", sq: "Djathë", ar: "جبن",
+					bs: "Sir", tr: "Peynir", uk: "Сир", ru: "Сыр"
+				},
+				speech: {
+					fr: "Je voudrais du fromage.", en: "I would like some cheese.", de: "Ich möchte Käse.", it: "Vorrei del formaggio."
+				}
+			},
+			beurre: {
+				label: {
+					fr: "Beurre", en: "Butter", de: "Butter", it: "Burro",
+					es: "Mantequilla", pt: "Manteiga", sq: "Gjalpë", ar: "زبدة",
+					bs: "Maslac", tr: "Tereyağı", uk: "Вершкове масло", ru: "Сливочное масло"
+				},
+				speech: {
+					fr: "Je voudrais du beurre.", en: "I would like some butter.", de: "Ich möchte Butter.", it: "Vorrei del burro."
+				}
+			},
+			creme: {
+				label: {
+					fr: "Crème", en: "Cream", de: "Rahm", it: "Panna",
+					es: "Nata", pt: "Natas", sq: "Ajkë", ar: "قشدة",
+					bs: "Vrhnje", tr: "Krema", uk: "Вершки", ru: "Сливки"
+				},
+				speech: {
+					fr: "Je voudrais de la crème.", en: "I would like some cream.", de: "Ich möchte Rahm.", it: "Vorrei della panna."
+				}
+			},
+			sere: {
+				label: {
+					fr: "Séré", en: "Quark", de: "Quark", it: "Quark",
+					es: "Queso quark", pt: "Queijo quark", sq: "Gjizë e butë (quark)", ar: "جبن كوارك",
+					bs: "Svježi sir (quark)", tr: "Quark peyniri", uk: "Кварк", ru: "Кварк"
+				},
+				speech: {
+					fr: "Je voudrais du séré.", en: "I would like some quark.", de: "Ich möchte Quark.", it: "Vorrei del quark."
+				}
+			},
+			fromage_blanc: {
+				label: {
+					fr: "Fromage blanc", en: "Fromage blanc", de: "Frischkäse (Fromage blanc)", it: "Formaggio fresco (fromage blanc)",
+					es: "Queso fresco batido", pt: "Queijo fresco batido", sq: "Djathë i freskët kremoz", ar: "جبن أبيض طازج كريمي",
+					bs: "Kremasti svježi sir", tr: "Taze kremamsı peynir", uk: "М’який кисломолочний сир", ru: "Мягкий творог"
+				},
+				speech: {
+					fr: "Je voudrais du fromage blanc.", en: "I would like some fromage blanc.", de: "Ich möchte Frischkäse (Fromage blanc).", it: "Vorrei del formaggio fresco (fromage blanc)."
+				}
+			},
+			lait_vegetal: {
+				label: {
+					fr: "Lait végétal", en: "Plant-based milk", de: "Pflanzendrink", it: "Bevanda vegetale",
+					es: "Bebida vegetal", pt: "Bebida vegetal", sq: "Qumësht bimor", ar: "حليب نباتي",
+					bs: "Biljni napitak", tr: "Bitkisel süt", uk: "Рослинне молоко", ru: "Растительное молоко"
+				},
+				speech: {
+					fr: "Je voudrais du lait végétal.", en: "I would like some plant-based milk.", de: "Ich möchte einen Pflanzendrink.", it: "Vorrei una bevanda vegetale."
+				}
+			}
+		},
+		desserts: {
+			gateau: {
+				label: {
+					fr: "Gâteau", en: "Cake", de: "Kuchen", it: "Torta",
+					es: "Pastel", pt: "Bolo", sq: "Tortë", ar: "كعكة",
+					bs: "Kolač", tr: "Kek", uk: "Торт", ru: "Торт"
+				},
+				speech: {
+					fr: "Je voudrais du gâteau.", en: "I would like some cake.", de: "Ich möchte Kuchen.", it: "Vorrei della torta."
+				}
+			},
+			glace: {
+				label: {
+					fr: "Glace", en: "Ice cream", de: "Eis", it: "Gelato",
+					es: "Helado", pt: "Gelado", sq: "Akullore", ar: "آيس كريم",
+					bs: "Sladoled", tr: "Dondurma", uk: "Морозиво", ru: "Мороженое"
+				},
+				speech: {
+					fr: "Je voudrais de la glace.", en: "I would like some ice cream.", de: "Ich möchte Eis.", it: "Vorrei del gelato."
+				}
+			},
+			chocolat: {
+				label: {
+					fr: "Chocolat", en: "Chocolate", de: "Schokolade", it: "Cioccolato",
+					es: "Chocolate", pt: "Chocolate", sq: "Çokollatë", ar: "شوكولاتة",
+					bs: "Čokolada", tr: "Çikolata", uk: "Шоколад", ru: "Шоколад"
+				},
+				speech: {
+					fr: "Je voudrais du chocolat.", en: "I would like some chocolate.", de: "Ich möchte Schokolade.", it: "Vorrei del cioccolato."
+				}
+			},
+			bonbons: {
+				label: {
+					fr: "Bonbons", en: "Sweets", de: "Bonbons", it: "Caramelle",
+					es: "Caramelos", pt: "Rebuçados", sq: "Karamele", ar: "حلوى",
+					bs: "Bombone", tr: "Şekerleme", uk: "Цукерки", ru: "Конфеты"
+				},
+				speech: {
+					fr: "Je voudrais des bonbons.", en: "I would like some sweets.", de: "Ich möchte Bonbons.", it: "Vorrei delle caramelle."
+				}
+			},
+			tarte: {
+				label: {
+					fr: "Tarte", en: "Tart", de: "Wähe", it: "Crostata",
+					es: "Tarta", pt: "Tarte", sq: "Tartë", ar: "تارت",
+					bs: "Voćna pita", tr: "Tart", uk: "Тарт", ru: "Тарт"
+				},
+				speech: {
+					fr: "Je voudrais de la tarte.", en: "I would like some tart.", de: "Ich möchte ein Stück Wähe.", it: "Vorrei della crostata."
+				}
+			},
+			biscuits: {
+				label: {
+					fr: "Biscuits", en: "Biscuits", de: "Kekse", it: "Biscotti",
+					es: "Galletas", pt: "Bolachas", sq: "Biskota", ar: "بسكويت",
+					bs: "Keks", tr: "Bisküvi", uk: "Печиво", ru: "Печенье"
+				},
+				speech: {
+					fr: "Je voudrais des biscuits.", en: "I would like some biscuits.", de: "Ich möchte Kekse.", it: "Vorrei dei biscotti."
+				}
+			},
+			compote: {
+				label: {
+					fr: "Compote", en: "Fruit purée", de: "Fruchtkompott", it: "Composta di frutta",
+					es: "Compota", pt: "Compota de fruta", sq: "Pure frutash", ar: "مهروس فواكه",
+					bs: "Voćni pire", tr: "Meyve püresi", uk: "Фруктове пюре", ru: "Фруктовое пюре"
+				},
+				speech: {
+					fr: "Je voudrais de la compote.", en: "I would like some fruit purée.", de: "Ich möchte Fruchtkompott.", it: "Vorrei della composta di frutta."
+				}
+			},
+			creme_dessert: {
+				label: {
+					fr: "Crème dessert", en: "Dessert pudding", de: "Dessertcreme", it: "Crema dolce",
+					es: "Natillas", pt: "Creme de sobremesa", sq: "Krem ëmbëlsire", ar: "حلوى كريمية",
+					bs: "Desertna krema", tr: "Sütlü tatlı", uk: "Десертний крем", ru: "Десертный крем"
+				},
+				speech: {
+					fr: "Je voudrais une crème dessert.", en: "I would like a dessert pudding.", de: "Ich möchte eine Dessertcreme.", it: "Vorrei una crema dolce."
+				}
+			}
+		},
+		boissons: {
+			eau_plate: {
+				label: {
+					fr: "Eau plate", en: "Still water", de: "Stilles Wasser", it: "Acqua naturale",
+					es: "Agua sin gas", pt: "Água sem gás", sq: "Ujë pa gaz", ar: "ماء غير غازي",
+					bs: "Negazirana voda", tr: "Gazsız su", uk: "Негазована вода", ru: "Негазированная вода"
+				},
+				speech: {
+					fr: "Je voudrais de l’eau plate.", en: "I would like some still water.", de: "Ich möchte stilles Wasser.", it: "Vorrei dell’acqua naturale."
+				}
+			},
+			eau_gazeuse: {
+				label: {
+					fr: "Eau gazeuse", en: "Sparkling water", de: "Mineralwasser mit Kohlensäure", it: "Acqua frizzante",
+					es: "Agua con gas", pt: "Água com gás", sq: "Ujë me gaz", ar: "ماء غازي",
+					bs: "Gazirana voda", tr: "Gazlı su", uk: "Газована вода", ru: "Газированная вода"
+				},
+				speech: {
+					fr: "Je voudrais de l’eau gazeuse.", en: "I would like some sparkling water.", de: "Ich möchte Wasser mit Kohlensäure.", it: "Vorrei dell’acqua frizzante."
+				}
+			},
+			jus_de_fruits: {
+				label: {
+					fr: "Jus de fruits", en: "Fruit juice", de: "Fruchtsaft", it: "Succo di frutta",
+					es: "Zumo de frutas", pt: "Sumo de fruta", sq: "Lëng frutash", ar: "عصير فواكه",
+					bs: "Voćni sok", tr: "Meyve suyu", uk: "Фруктовий сік", ru: "Фруктовый сок"
+				},
+				speech: {
+					fr: "Je voudrais du jus de fruits.", en: "I would like some fruit juice.", de: "Ich möchte Fruchtsaft.", it: "Vorrei del succo di frutta."
+				}
+			},
+			cafe: {
+				label: {
+					fr: "Café", en: "Coffee", de: "Kaffee", it: "Caffè",
+					es: "Café", pt: "Café", sq: "Kafe", ar: "قهوة",
+					bs: "Kafa", tr: "Kahve", uk: "Кава", ru: "Кофе"
+				},
+				speech: {
+					fr: "Je voudrais du café.", en: "I would like some coffee.", de: "Ich möchte Kaffee.", it: "Vorrei un caffè."
+				}
+			},
+			the: {
+				label: {
+					fr: "Thé", en: "Tea", de: "Tee", it: "Tè",
+					es: "Té", pt: "Chá", sq: "Çaj", ar: "شاي",
+					bs: "Čaj", tr: "Çay", uk: "Чай", ru: "Чай"
+				},
+				speech: {
+					fr: "Je voudrais du thé.", en: "I would like some tea.", de: "Ich möchte Tee.", it: "Vorrei del tè."
+				}
+			},
+			chocolat_chaud: {
+				label: {
+					fr: "Chocolat chaud", en: "Hot chocolate", de: "Heisse Schokolade", it: "Cioccolata calda",
+					es: "Chocolate caliente", pt: "Chocolate quente", sq: "Çokollatë e nxehtë", ar: "شوكولاتة ساخنة",
+					bs: "Topla čokolada", tr: "Sıcak çikolata", uk: "Гарячий шоколад", ru: "Горячий шоколад"
+				},
+				speech: {
+					fr: "Je voudrais un chocolat chaud.", en: "I would like some hot chocolate.", de: "Ich möchte eine heisse Schokolade.", it: "Vorrei una cioccolata calda."
+				}
+			},
+			biere: {
+				label: {
+					fr: "Bière", en: "Beer", de: "Bier", it: "Birra",
+					es: "Cerveza", pt: "Cerveja", sq: "Birrë", ar: "بيرة",
+					bs: "Pivo", tr: "Bira", uk: "Пиво", ru: "Пиво"
+				},
+				speech: {
+					fr: "Je voudrais de la bière.", en: "I would like some beer.", de: "Ich möchte Bier.", it: "Vorrei della birra."
+				}
+			},
+			vin: {
+				label: {
+					fr: "Vin", en: "Wine", de: "Wein", it: "Vino",
+					es: "Vino", pt: "Vinho", sq: "Verë", ar: "نبيذ",
+					bs: "Vino", tr: "Şarap", uk: "Вино", ru: "Вино"
+				},
+				speech: {
+					fr: "Je voudrais du vin.", en: "I would like some wine.", de: "Ich möchte Wein.", it: "Vorrei del vino."
+				}
+			}
+		},
+		plats: {
+			petit_dejeuner: {
+				label: {
+					fr: "Petit-déjeuner", en: "Breakfast", de: "Frühstück", it: "Colazione",
+					es: "Desayuno", pt: "Pequeno-almoço", sq: "Mëngjes", ar: "وجبة الإفطار",
+					bs: "Doručak", tr: "Kahvaltı", uk: "Сніданок", ru: "Завтрак"
+				},
+				speech: {
+					fr: "Je voudrais mon petit-déjeuner.", en: "I would like my breakfast.", de: "Ich möchte mein Frühstück.", it: "Vorrei la mia colazione."
+				}
+			},
+			repas_de_midi: {
+				label: {
+					fr: "Repas de midi", en: "Lunch", de: "Mittagessen", it: "Pranzo",
+					es: "Comida", pt: "Almoço", sq: "Drekë", ar: "وجبة الغداء",
+					bs: "Ručak", tr: "Öğle yemeği", uk: "Обід", ru: "Обед"
+				},
+				speech: {
+					fr: "Je voudrais mon repas de midi.", en: "I would like my lunch.", de: "Ich möchte mein Mittagessen.", it: "Vorrei il mio pranzo."
+				}
+			},
+			repas_du_soir: {
+				label: {
+					fr: "Repas du soir", en: "Dinner", de: "Abendessen", it: "Cena",
+					es: "Cena", pt: "Jantar", sq: "Darkë", ar: "وجبة العشاء",
+					bs: "Večera", tr: "Akşam yemeği", uk: "Вечеря", ru: "Ужин"
+				},
+				speech: {
+					fr: "Je voudrais mon repas du soir.", en: "I would like my dinner.", de: "Ich möchte mein Abendessen.", it: "Vorrei la mia cena."
+				}
+			},
+			soupe: {
+				label: {
+					fr: "Soupe", en: "Soup", de: "Suppe", it: "Zuppa",
+					es: "Sopa", pt: "Sopa", sq: "Supë", ar: "حساء",
+					bs: "Supa", tr: "Çorba", uk: "Суп", ru: "Суп"
+				},
+				speech: {
+					fr: "Je voudrais de la soupe.", en: "I would like some soup.", de: "Ich möchte Suppe.", it: "Vorrei della zuppa."
+				}
+			},
+			sandwich: {
+				label: {
+					fr: "Sandwich", en: "Sandwich", de: "Sandwich", it: "Panino",
+					es: "Bocadillo", pt: "Sandes", sq: "Sanduiç", ar: "ساندويتش",
+					bs: "Sendvič", tr: "Sandviç", uk: "Сендвіч", ru: "Сэндвич"
+				},
+				speech: {
+					fr: "Je voudrais un sandwich.", en: "I would like a sandwich.", de: "Ich möchte ein Sandwich.", it: "Vorrei un panino."
+				}
+			},
+			pizza: {
+				label: {
+					fr: "Pizza", en: "Pizza", de: "Pizza", it: "Pizza",
+					es: "Pizza", pt: "Pizza", sq: "Picë", ar: "بيتزا",
+					bs: "Pizza", tr: "Pizza", uk: "Піца", ru: "Пицца"
+				},
+				speech: {
+					fr: "Je voudrais de la pizza.", en: "I would like some pizza.", de: "Ich möchte Pizza.", it: "Vorrei della pizza."
+				}
+			},
+			plat_vegetarien: {
+				label: {
+					fr: "Plat végétarien", en: "Vegetarian dish", de: "Vegetarisches Gericht", it: "Piatto vegetariano",
+					es: "Plato vegetariano", pt: "Prato vegetariano", sq: "Pjatë vegjetariane", ar: "طبق نباتي",
+					bs: "Vegetarijansko jelo", tr: "Vejetaryen yemek", uk: "Вегетаріанська страва", ru: "Вегетарианское блюдо"
+				},
+				speech: {
+					fr: "Je voudrais un plat végétarien.", en: "I would like a vegetarian dish.", de: "Ich möchte ein vegetarisches Gericht.", it: "Vorrei un piatto vegetariano."
+				}
+			},
+			plat_du_jour: {
+				label: {
+					fr: "Plat du jour", en: "Dish of the day", de: "Tagesgericht", it: "Piatto del giorno",
+					es: "Plato del día", pt: "Prato do dia", sq: "Pjata e ditës", ar: "طبق اليوم",
+					bs: "Jelo dana", tr: "Günün yemeği", uk: "Страва дня", ru: "Блюдо дня"
+				},
+				speech: {
+					fr: "Je voudrais le plat du jour.", en: "I would like the dish of the day.", de: "Ich möchte das Tagesgericht.", it: "Vorrei il piatto del giorno."
+				}
+			}
+		}
+	};
+
+	/* =========================================
+	   LOISIRS — LIBELLÉS ET VOCALISATION
+	   ========================================= */
+
+	const LEISURE_ITEM_TRANSLATIONS = {
+		lecture: {
+			livre: {
+				label: {
+					fr: "Livre", en: "Book", de: "Buch", it: "Libro",
+					es: "Libro", pt: "Livro", sq: "Libër", ar: "كتاب",
+					bs: "Knjiga", tr: "Kitap", uk: "Книга", ru: "Книга"
+				},
+				speech: {
+					fr: "Je voudrais lire un livre.", en: "I would like to read a book.", de: "Ich möchte ein Buch lesen.", it: "Vorrei leggere un libro."
+				}
+			},
+			magazine: {
+				label: {
+					fr: "Magazine", en: "Magazine", de: "Zeitschrift", it: "Rivista",
+					es: "Revista", pt: "Revista", sq: "Revistë", ar: "مجلة",
+					bs: "Časopis", tr: "Dergi", uk: "Журнал", ru: "Журнал"
+				},
+				speech: {
+					fr: "Je voudrais lire un magazine.", en: "I would like to read a magazine.", de: "Ich möchte eine Zeitschrift lesen.", it: "Vorrei leggere una rivista."
+				}
+			},
+			journal: {
+				label: {
+					fr: "Journal", en: "Newspaper", de: "Zeitung", it: "Giornale",
+					es: "Periódico", pt: "Jornal", sq: "Gazetë", ar: "صحيفة",
+					bs: "Novine", tr: "Gazete", uk: "Газета", ru: "Газета"
+				},
+				speech: {
+					fr: "Je voudrais lire le journal.", en: "I would like to read the newspaper.", de: "Ich möchte die Zeitung lesen.", it: "Vorrei leggere il giornale."
+				}
+			},
+			ecrire: {
+				label: {
+					fr: "Écrire", en: "Writing", de: "Schreiben", it: "Scrivere",
+					es: "Escribir", pt: "Escrever", sq: "Shkrim", ar: "الكتابة",
+					bs: "Pisanje", tr: "Yazı yazmak", uk: "Писати", ru: "Писать"
+				},
+				speech: {
+					fr: "Je voudrais écrire.", en: "I would like to write.", de: "Ich möchte schreiben.", it: "Vorrei scrivere."
+				}
+			},
+			livre_audio: {
+				label: {
+					fr: "Livre audio", en: "Audiobook", de: "Hörbuch", it: "Audiolibro",
+					es: "Audiolibro", pt: "Audiolivro", sq: "Libër audio", ar: "كتاب صوتي",
+					bs: "Audioknjiga", tr: "Sesli kitap", uk: "Аудіокнига", ru: "Аудиокнига"
+				},
+				speech: {
+					fr: "Je voudrais écouter un livre audio.", en: "I would like to listen to an audiobook.", de: "Ich möchte ein Hörbuch hören.", it: "Vorrei ascoltare un audiolibro."
+				}
+			},
+			bande_dessinee: {
+				label: {
+					fr: "Bande dessinée", en: "Comic book", de: "Comic", it: "Fumetto",
+					es: "Cómic", pt: "Banda desenhada", sq: "Libër me figura (komik)", ar: "قصص مصورة",
+					bs: "Strip", tr: "Çizgi roman", uk: "Комікс", ru: "Комикс"
+				},
+				speech: {
+					fr: "Je voudrais lire une bande dessinée.", en: "I would like to read a comic book.", de: "Ich möchte einen Comic lesen.", it: "Vorrei leggere un fumetto."
+				}
+			}
+		},
+		musique: {
+			ecouter_musique: {
+				label: {
+					fr: "Écouter de la musique", en: "Listen to music", de: "Musik hören", it: "Ascoltare musica",
+					es: "Escuchar música", pt: "Ouvir música", sq: "Dëgjoj muzikë", ar: "الاستماع إلى الموسيقى",
+					bs: "Slušanje muzike", tr: "Müzik dinlemek", uk: "Слухати музику", ru: "Слушать музыку"
+				},
+				speech: {
+					fr: "Je voudrais écouter de la musique.", en: "I would like to listen to music.", de: "Ich möchte Musik hören.", it: "Vorrei ascoltare musica."
+				}
+			},
+			radio: {
+				label: {
+					fr: "Radio", en: "Radio", de: "Radio", it: "Radio",
+					es: "Radio", pt: "Rádio", sq: "Radio", ar: "الراديو",
+					bs: "Radio", tr: "Radyo", uk: "Радіо", ru: "Радио"
+				},
+				speech: {
+					fr: "Je voudrais écouter la radio.", en: "I would like to listen to the radio.", de: "Ich möchte Radio hören.", it: "Vorrei ascoltare la radio."
+				}
+			},
+			chanter: {
+				label: {
+					fr: "Chanter", en: "Singing", de: "Singen", it: "Cantare",
+					es: "Cantar", pt: "Cantar", sq: "Këndoj", ar: "الغناء",
+					bs: "Pjevanje", tr: "Şarkı söylemek", uk: "Співати", ru: "Петь"
+				},
+				speech: {
+					fr: "Je voudrais chanter.", en: "I would like to sing.", de: "Ich möchte singen.", it: "Vorrei cantare."
+				}
+			},
+			concert: {
+				label: {
+					fr: "Concert", en: "Concert", de: "Konzert", it: "Concerto",
+					es: "Concierto", pt: "Concerto", sq: "Koncert", ar: "حفل موسيقي",
+					bs: "Koncert", tr: "Konser", uk: "Концерт", ru: "Концерт"
+				},
+				speech: {
+					fr: "Je voudrais assister à un concert.", en: "I would like to attend a concert.", de: "Ich möchte ein Konzert besuchen.", it: "Vorrei assistere a un concerto."
+				}
+			},
+			jouer_instrument: {
+				label: {
+					fr: "Jouer d’un instrument", en: "Play an instrument", de: "Ein Instrument spielen", it: "Suonare uno strumento",
+					es: "Tocar un instrumento", pt: "Tocar um instrumento", sq: "Luaj një instrument", ar: "العزف على آلة موسيقية",
+					bs: "Sviranje instrumenta", tr: "Enstrüman çalmak", uk: "Грати на музичному інструменті", ru: "Играть на музыкальном инструменте"
+				},
+				speech: {
+					fr: "Je voudrais jouer d’un instrument.", en: "I would like to play a musical instrument.", de: "Ich möchte ein Musikinstrument spielen.", it: "Vorrei suonare uno strumento musicale."
+				}
+			},
+			danser: {
+				label: {
+					fr: "Danser", en: "Dancing", de: "Tanzen", it: "Ballare",
+					es: "Bailar", pt: "Dançar", sq: "Vallëzoj", ar: "الرقص",
+					bs: "Plesanje", tr: "Dans etmek", uk: "Танцювати", ru: "Танцевать"
+				},
+				speech: {
+					fr: "Je voudrais danser.", en: "I would like to dance.", de: "Ich möchte tanzen.", it: "Vorrei ballare."
+				}
+			}
+		},
+		cinema: {
+			film: {
+				label: {
+					fr: "Film", en: "Film", de: "Film", it: "Film",
+					es: "Película", pt: "Filme", sq: "Film", ar: "فيلم",
+					bs: "Film", tr: "Film", uk: "Фільм", ru: "Фильм"
+				},
+				speech: {
+					fr: "Je voudrais regarder un film.", en: "I would like to watch a film.", de: "Ich möchte einen Film ansehen.", it: "Vorrei guardare un film."
+				}
+			},
+			serie: {
+				label: {
+					fr: "Série", en: "TV series", de: "Fernsehserie", it: "Serie TV",
+					es: "Serie de televisión", pt: "Série televisiva", sq: "Serial televiziv", ar: "مسلسل",
+					bs: "TV serija", tr: "Dizi", uk: "Серіал", ru: "Сериал"
+				},
+				speech: {
+					fr: "Je voudrais regarder une série.", en: "I would like to watch a TV series.", de: "Ich möchte eine Fernsehserie ansehen.", it: "Vorrei guardare una serie TV."
+				}
+			},
+			documentaire: {
+				label: {
+					fr: "Documentaire", en: "Documentary", de: "Dokumentarfilm", it: "Documentario",
+					es: "Documental", pt: "Documentário", sq: "Dokumentar", ar: "فيلم وثائقي",
+					bs: "Dokumentarac", tr: "Belgesel", uk: "Документальний фільм", ru: "Документальный фильм"
+				},
+				speech: {
+					fr: "Je voudrais regarder un documentaire.", en: "I would like to watch a documentary.", de: "Ich möchte eine Dokumentation ansehen.", it: "Vorrei guardare un documentario."
+				}
+			},
+			actualites: {
+				label: {
+					fr: "Actualités", en: "News", de: "Nachrichten", it: "Notizie",
+					es: "Noticias", pt: "Notícias", sq: "Lajme", ar: "الأخبار",
+					bs: "Vijesti", tr: "Haberler", uk: "Новини", ru: "Новости"
+				},
+				speech: {
+					fr: "Je voudrais regarder les actualités.", en: "I would like to watch the news.", de: "Ich möchte die Nachrichten ansehen.", it: "Vorrei guardare il telegiornale."
+				}
+			},
+			sport: {
+				label: {
+					fr: "Sport", en: "Sport", de: "Sport", it: "Sport",
+					es: "Deporte", pt: "Desporto", sq: "Sport", ar: "الرياضة",
+					bs: "Sport", tr: "Spor", uk: "Спорт", ru: "Спорт"
+				},
+				speech: {
+					fr: "Je voudrais regarder du sport.", en: "I would like to watch sport.", de: "Ich möchte Sport im Fernsehen sehen.", it: "Vorrei guardare lo sport."
+				}
+			},
+			emission_tv: {
+				label: {
+					fr: "Émission TV", en: "TV programme", de: "Fernsehsendung", it: "Programma TV",
+					es: "Programa de televisión", pt: "Programa de televisão", sq: "Emision televiziv", ar: "برنامج تلفزيوني",
+					bs: "TV emisija", tr: "TV programı", uk: "Телепередача", ru: "Телепередача"
+				},
+				speech: {
+					fr: "Je voudrais regarder une émission de télévision.", en: "I would like to watch a TV programme.", de: "Ich möchte eine Fernsehsendung ansehen.", it: "Vorrei guardare un programma televisivo."
+				}
+			},
+			cinema: {
+				label: {
+					fr: "Cinéma", en: "Cinema", de: "Kino", it: "Cinema",
+					es: "Cine", pt: "Cinema", sq: "Kinema", ar: "السينما",
+					bs: "Kino", tr: "Sinema", uk: "Кінотеатр", ru: "Кинотеатр"
+				},
+				speech: {
+					fr: "Je voudrais aller au cinéma.", en: "I would like to go to the cinema.", de: "Ich möchte ins Kino gehen.", it: "Vorrei andare al cinema."
+				}
+			}
+		},
+		jeux: {
+			jeux_video: {
+				label: {
+					fr: "Jeux vidéo", en: "Video games", de: "Videospiele", it: "Videogiochi",
+					es: "Videojuegos", pt: "Videojogos", sq: "Lojëra video", ar: "ألعاب الفيديو",
+					bs: "Videoigre", tr: "Video oyunları", uk: "Відеоігри", ru: "Видеоигры"
+				},
+				speech: {
+					fr: "Je voudrais jouer à des jeux vidéo.", en: "I would like to play video games.", de: "Ich möchte Videospiele spielen.", it: "Vorrei giocare ai videogiochi."
+				}
+			},
+			sudoku: {
+				label: {
+					fr: "Sudoku", en: "Sudoku", de: "Sudoku", it: "Sudoku",
+					es: "Sudoku", pt: "Sudoku", sq: "Sudoku", ar: "سودوكو",
+					bs: "Sudoku", tr: "Sudoku", uk: "Судоку", ru: "Судоку"
+				},
+				speech: {
+					fr: "Je voudrais faire un sudoku.", en: "I would like to do a sudoku puzzle.", de: "Ich möchte ein Sudoku lösen.", it: "Vorrei fare un sudoku."
+				}
+			},
+			echecs: {
+				label: {
+					fr: "Échecs", en: "Chess", de: "Schach", it: "Scacchi",
+					es: "Ajedrez", pt: "Xadrez", sq: "Shah", ar: "الشطرنج",
+					bs: "Šah", tr: "Satranç", uk: "Шахи", ru: "Шахматы"
+				},
+				speech: {
+					fr: "Je voudrais jouer aux échecs.", en: "I would like to play chess.", de: "Ich möchte Schach spielen.", it: "Vorrei giocare a scacchi."
+				}
+			},
+			jeux_de_cartes: {
+				label: {
+					fr: "Jeux de cartes", en: "Card games", de: "Kartenspiele", it: "Giochi di carte",
+					es: "Juegos de cartas", pt: "Jogos de cartas", sq: "Lojëra me letra", ar: "ألعاب الورق",
+					bs: "Igre s kartama", tr: "Kart oyunları", uk: "Карткові ігри", ru: "Карточные игры"
+				},
+				speech: {
+					fr: "Je voudrais jouer aux cartes.", en: "I would like to play cards.", de: "Ich möchte Karten spielen.", it: "Vorrei giocare a carte."
+				}
+			},
+			jeux_de_societe: {
+				label: {
+					fr: "Jeux de société", en: "Board games", de: "Gesellschaftsspiele", it: "Giochi da tavolo",
+					es: "Juegos de mesa", pt: "Jogos de tabuleiro", sq: "Lojëra tavoline", ar: "ألعاب الطاولة",
+					bs: "Društvene igre", tr: "Masa oyunları", uk: "Настільні ігри", ru: "Настольные игры"
+				},
+				speech: {
+					fr: "Je voudrais jouer à un jeu de société.", en: "I would like to play a board game.", de: "Ich möchte ein Gesellschaftsspiel spielen.", it: "Vorrei giocare a un gioco da tavolo."
+				}
+			},
+			puzzle: {
+				label: {
+					fr: "Puzzle", en: "Jigsaw puzzle", de: "Puzzle", it: "Puzzle",
+					es: "Puzle", pt: "Puzzle", sq: "Pazëll", ar: "أحجية تركيب الصور",
+					bs: "Slagalica", tr: "Yapboz", uk: "Пазл", ru: "Пазл"
+				},
+				speech: {
+					fr: "Je voudrais faire un puzzle.", en: "I would like to do a jigsaw puzzle.", de: "Ich möchte ein Puzzle machen.", it: "Vorrei fare un puzzle."
+				}
+			},
+			mots_croises: {
+				label: {
+					fr: "Mots croisés", en: "Crossword", de: "Kreuzworträtsel", it: "Cruciverba",
+					es: "Crucigrama", pt: "Palavras cruzadas", sq: "Fjalëkryq", ar: "كلمات متقاطعة",
+					bs: "Ukrštenica", tr: "Çapraz bulmaca", uk: "Кросворд", ru: "Кроссворд"
+				},
+				speech: {
+					fr: "Je voudrais faire des mots croisés.", en: "I would like to do a crossword.", de: "Ich möchte ein Kreuzworträtsel lösen.", it: "Vorrei fare un cruciverba."
+				}
+			},
+			jeu_de_dames: {
+				label: {
+					fr: "Jeu de dames", en: "Draughts", de: "Dame", it: "Dama",
+					es: "Damas", pt: "Damas", sq: "Damë", ar: "لعبة الداما",
+					bs: "Dama", tr: "Dama", uk: "Шашки", ru: "Шашки"
+				},
+				speech: {
+					fr: "Je voudrais jouer aux dames.", en: "I would like to play draughts.", de: "Ich möchte Dame spielen.", it: "Vorrei giocare a dama."
+				}
+			}
+		},
+		creatif: {
+			dessiner: {
+				label: {
+					fr: "Dessiner", en: "Drawing", de: "Zeichnen", it: "Disegnare",
+					es: "Dibujar", pt: "Desenhar", sq: "Vizatoj", ar: "الرسم",
+					bs: "Crtanje", tr: "Resim çizmek", uk: "Малювати", ru: "Рисовать"
+				},
+				speech: {
+					fr: "Je voudrais dessiner.", en: "I would like to draw.", de: "Ich möchte zeichnen.", it: "Vorrei disegnare."
+				}
+			},
+			peindre: {
+				label: {
+					fr: "Peindre", en: "Painting", de: "Malen", it: "Dipingere",
+					es: "Pintar", pt: "Pintar", sq: "Pikturoj", ar: "الرسم بالألوان",
+					bs: "Slikanje", tr: "Boya ile resim yapmak", uk: "Малювати фарбами", ru: "Рисовать красками"
+				},
+				speech: {
+					fr: "Je voudrais peindre.", en: "I would like to paint.", de: "Ich möchte malen.", it: "Vorrei dipingere."
+				}
+			},
+			cuisiner: {
+				label: {
+					fr: "Cuisiner", en: "Cooking", de: "Kochen", it: "Cucinare",
+					es: "Cocinar", pt: "Cozinhar", sq: "Gatuaj", ar: "الطبخ",
+					bs: "Kuhanje", tr: "Yemek yapmak", uk: "Готувати їжу", ru: "Готовить еду"
+				},
+				speech: {
+					fr: "Je voudrais cuisiner.", en: "I would like to cook.", de: "Ich möchte kochen.", it: "Vorrei cucinare."
+				}
+			},
+			poterie: {
+				label: {
+					fr: "Poterie", en: "Pottery", de: "Töpfern", it: "Ceramica",
+					es: "Cerámica", pt: "Cerâmica", sq: "Punim me argjilë", ar: "صناعة الفخار",
+					bs: "Grnčarstvo", tr: "Çömlekçilik", uk: "Гончарство", ru: "Гончарное дело"
+				},
+				speech: {
+					fr: "Je voudrais faire de la poterie.", en: "I would like to do some pottery.", de: "Ich möchte töpfern.", it: "Vorrei fare della ceramica."
+				}
+			},
+			tricot: {
+				label: {
+					fr: "Tricot", en: "Knitting", de: "Stricken", it: "Lavoro a maglia",
+					es: "Tejer", pt: "Tricô", sq: "Thurje me shtiza", ar: "الحياكة بالإبر",
+					bs: "Pletenje", tr: "Örgü örmek", uk: "В’язання спицями", ru: "Вязание спицами"
+				},
+				speech: {
+					fr: "Je voudrais tricoter.", en: "I would like to knit.", de: "Ich möchte stricken.", it: "Vorrei lavorare a maglia."
+				}
+			},
+			couture: {
+				label: {
+					fr: "Couture", en: "Sewing", de: "Nähen", it: "Cucito",
+					es: "Costura", pt: "Costura", sq: "Qepje", ar: "الخياطة",
+					bs: "Šivanje", tr: "Dikiş dikmek", uk: "Шиття", ru: "Шитьё"
+				},
+				speech: {
+					fr: "Je voudrais coudre.", en: "I would like to sew.", de: "Ich möchte nähen.", it: "Vorrei cucire."
+				}
+			},
+			bricolage: {
+				label: {
+					fr: "Bricolage", en: "DIY", de: "Heimwerken", it: "Fai da te",
+					es: "Bricolaje", pt: "Bricolage", sq: "Punime shtëpiake", ar: "أعمال يدوية وإصلاحات منزلية",
+					bs: "Uradi sam", tr: "Kendin yap işleri", uk: "Майстрування", ru: "Мастерить"
+				},
+				speech: {
+					fr: "Je voudrais bricoler.", en: "I would like to do some DIY.", de: "Ich möchte heimwerken.", it: "Vorrei fare del bricolage."
+				}
+			},
+			photographie: {
+				label: {
+					fr: "Photographie", en: "Photography", de: "Fotografie", it: "Fotografia",
+					es: "Fotografía", pt: "Fotografia", sq: "Fotografi", ar: "التصوير الفوتوغرافي",
+					bs: "Fotografisanje", tr: "Fotoğraf çekmek", uk: "Фотографування", ru: "Фотографирование"
+				},
+				speech: {
+					fr: "Je voudrais prendre des photos.", en: "I would like to take photographs.", de: "Ich möchte fotografieren.", it: "Vorrei scattare fotografie."
+				}
+			}
+		},
+		pleinair: {
+			se_promener: {
+				label: {
+					fr: "Se promener", en: "Go for a walk", de: "Spazieren gehen", it: "Passeggiare",
+					es: "Pasear", pt: "Passear", sq: "Shëtitje", ar: "التنزه",
+					bs: "Šetnja", tr: "Yürüyüşe çıkmak", uk: "Прогулянка", ru: "Прогулка"
+				},
+				speech: {
+					fr: "Je voudrais me promener.", en: "I would like to go for a walk.", de: "Ich möchte spazieren gehen.", it: "Vorrei fare una passeggiata."
+				}
+			},
+			velo: {
+				label: {
+					fr: "Faire du vélo", en: "Cycling", de: "Radfahren", it: "Andare in bicicletta",
+					es: "Montar en bicicleta", pt: "Andar de bicicleta", sq: "Çiklizëm", ar: "ركوب الدراجة",
+					bs: "Vožnja bicikla", tr: "Bisiklete binmek", uk: "Їздити на велосипеді", ru: "Ездить на велосипеде"
+				},
+				speech: {
+					fr: "Je voudrais faire du vélo.", en: "I would like to ride a bicycle.", de: "Ich möchte Rad fahren.", it: "Vorrei andare in bicicletta."
+				}
+			},
+			randonnee: {
+				label: {
+					fr: "Randonnée", en: "Hiking", de: "Wandern", it: "Escursionismo",
+					es: "Senderismo", pt: "Caminhada", sq: "Ecje në natyrë", ar: "المشي لمسافات طويلة",
+					bs: "Planinarenje", tr: "Doğa yürüyüşü", uk: "Піший похід", ru: "Пеший поход"
+				},
+				speech: {
+					fr: "Je voudrais faire une randonnée.", en: "I would like to go hiking.", de: "Ich möchte wandern gehen.", it: "Vorrei fare un’escursione."
+				}
+			},
+			observer_nature: {
+				label: {
+					fr: "Observer la nature", en: "Watch nature", de: "Natur beobachten", it: "Osservare la natura",
+					es: "Observar la naturaleza", pt: "Observar a natureza", sq: "Vëzhgoj natyrën", ar: "مراقبة الطبيعة",
+					bs: "Posmatranje prirode", tr: "Doğayı gözlemlemek", uk: "Спостерігати за природою", ru: "Наблюдать за природой"
+				},
+				speech: {
+					fr: "Je voudrais observer la nature.", en: "I would like to observe nature.", de: "Ich möchte die Natur beobachten.", it: "Vorrei osservare la natura."
+				}
+			},
+			jardiner: {
+				label: {
+					fr: "Jardiner", en: "Gardening", de: "Gärtnern", it: "Giardinaggio",
+					es: "Jardinería", pt: "Jardinagem", sq: "Kopshtari", ar: "البستنة",
+					bs: "Vrtlarstvo", tr: "Bahçeyle uğraşmak", uk: "Садівництво", ru: "Садоводство"
+				},
+				speech: {
+					fr: "Je voudrais jardiner.", en: "I would like to do some gardening.", de: "Ich möchte im Garten arbeiten.", it: "Vorrei fare giardinaggio."
+				}
+			},
+			peche: {
+				label: {
+					fr: "Pêcher", en: "Fishing", de: "Angeln", it: "Pescare",
+					es: "Pescar", pt: "Pescar", sq: "Peshkim", ar: "صيد السمك",
+					bs: "Pecanje", tr: "Balık tutmak", uk: "Риболовля", ru: "Рыбалка"
+				},
+				speech: {
+					fr: "Je voudrais pêcher.", en: "I would like to go fishing.", de: "Ich möchte angeln gehen.", it: "Vorrei andare a pescare."
+				}
+			},
+			se_reposer: {
+				label: {
+					fr: "Se reposer", en: "Rest", de: "Sich ausruhen", it: "Riposarsi",
+					es: "Descansar", pt: "Descansar", sq: "Pushim", ar: "الراحة",
+					bs: "Odmor", tr: "Dinlenmek", uk: "Відпочивати", ru: "Отдыхать"
+				},
+				speech: {
+					fr: "Je voudrais me reposer.", en: "I would like to rest.", de: "Ich möchte mich ausruhen.", it: "Vorrei riposarmi."
+				}
+			},
+			mediter: {
+				label: {
+					fr: "Méditer", en: "Meditation", de: "Meditieren", it: "Meditare",
+					es: "Meditar", pt: "Meditar", sq: "Meditim", ar: "التأمل",
+					bs: "Meditacija", tr: "Meditasyon yapmak", uk: "Медитувати", ru: "Медитировать"
+				},
+				speech: {
+					fr: "Je voudrais méditer.", en: "I would like to meditate.", de: "Ich möchte meditieren.", it: "Vorrei meditare."
+				}
+			}
+		},
+		social: {
+			restaurant: {
+				label: {
+					fr: "Restaurant", en: "Restaurant", de: "Restaurant", it: "Ristorante",
+					es: "Restaurante", pt: "Restaurante", sq: "Restorant", ar: "مطعم",
+					bs: "Restoran", tr: "Restoran", uk: "Ресторан", ru: "Ресторан"
+				},
+				speech: {
+					fr: "Je voudrais aller au restaurant.", en: "I would like to go to a restaurant.", de: "Ich möchte ins Restaurant gehen.", it: "Vorrei andare al ristorante."
+				}
+			},
+			cafe: {
+				label: {
+					fr: "Café", en: "Café", de: "Café", it: "Bar (caffetteria)",
+					es: "Cafetería", pt: "Café", sq: "Kafene", ar: "مقهى",
+					bs: "Kafić", tr: "Kafeye gitmek", uk: "Кав’ярня", ru: "Кафе"
+				},
+				speech: {
+					fr: "Je voudrais aller dans un café.", en: "I would like to go to a café.", de: "Ich möchte in ein Café gehen.", it: "Vorrei andare al bar."
+				}
+			},
+			musee: {
+				label: {
+					fr: "Musée", en: "Museum", de: "Museum", it: "Museo",
+					es: "Museo", pt: "Museu", sq: "Muze", ar: "متحف",
+					bs: "Muzej", tr: "Müze", uk: "Музей", ru: "Музей"
+				},
+				speech: {
+					fr: "Je voudrais visiter un musée.", en: "I would like to visit a museum.", de: "Ich möchte ein Museum besuchen.", it: "Vorrei visitare un museo."
+				}
+			},
+			theatre: {
+				label: {
+					fr: "Théâtre", en: "Theatre", de: "Theater", it: "Teatro",
+					es: "Teatro", pt: "Teatro", sq: "Teatër", ar: "مسرح",
+					bs: "Pozorište", tr: "Tiyatro", uk: "Театр", ru: "Театр"
+				},
+				speech: {
+					fr: "Je voudrais aller au théâtre.", en: "I would like to go to the theatre.", de: "Ich möchte ins Theater gehen.", it: "Vorrei andare a teatro."
+				}
+			},
+			amis: {
+				label: {
+					fr: "Voir des amis", en: "See friends", de: "Freunde treffen", it: "Vedere gli amici",
+					es: "Ver a mis amigos", pt: "Ver os meus amigos", sq: "Takim me miqtë", ar: "لقاء الأصدقاء",
+					bs: "Vidjeti prijatelje", tr: "Arkadaşları görmek", uk: "Побачитися з друзями", ru: "Увидеться с друзьями"
+				},
+				speech: {
+					fr: "Je voudrais voir mes amis.", en: "I would like to see my friends.", de: "Ich möchte meine Freunde treffen.", it: "Vorrei vedere i miei amici."
+				}
+			},
+			famille: {
+				label: {
+					fr: "Voir sa famille", en: "See family", de: "Familie sehen", it: "Vedere la famiglia",
+					es: "Ver a mi familia", pt: "Ver a minha família", sq: "Takim me familjen", ar: "لقاء العائلة",
+					bs: "Vidjeti porodicu", tr: "Aileyi görmek", uk: "Побачитися з родиною", ru: "Увидеться с семьёй"
+				},
+				speech: {
+					fr: "Je voudrais voir ma famille.", en: "I would like to see my family.", de: "Ich möchte meine Familie sehen.", it: "Vorrei vedere la mia famiglia."
+				}
+			},
+			discuter: {
+				label: {
+					fr: "Discuter", en: "Chat", de: "Sich unterhalten", it: "Chiacchierare",
+					es: "Conversar", pt: "Conversar", sq: "Bisedoj", ar: "التحدث مع الآخرين",
+					bs: "Razgovor", tr: "Sohbet etmek", uk: "Спілкуватися", ru: "Общаться"
+				},
+				speech: {
+					fr: "Je voudrais discuter.", en: "I would like to have a chat.", de: "Ich möchte mich unterhalten.", it: "Vorrei chiacchierare."
+				}
+			},
+			voyager: {
+				label: {
+					fr: "Voyager", en: "Travelling", de: "Reisen", it: "Viaggiare",
+					es: "Viajar", pt: "Viajar", sq: "Udhëtim", ar: "السفر",
+					bs: "Putovanje", tr: "Seyahat etmek", uk: "Подорожувати", ru: "Путешествовать"
+				},
+				speech: {
+					fr: "Je voudrais voyager.", en: "I would like to travel.", de: "Ich möchte reisen.", it: "Vorrei viaggiare."
+				}
+			}
+		},
+		numerique: {
+			telephone: {
+				label: {
+					fr: "Téléphone", en: "Phone", de: "Telefon", it: "Telefono",
+					es: "Teléfono", pt: "Telefone", sq: "Telefon", ar: "هاتف",
+					bs: "Telefon", tr: "Telefon", uk: "Телефон", ru: "Телефон"
+				},
+				speech: {
+					fr: "Je voudrais utiliser mon téléphone.", en: "I would like to use my phone.", de: "Ich möchte mein Telefon benutzen.", it: "Vorrei usare il mio telefono."
+				}
+			},
+			tablette: {
+				label: {
+					fr: "Tablette", en: "Tablet", de: "Tablet", it: "Tablet",
+					es: "Tableta", pt: "Tablet", sq: "Tablet", ar: "جهاز لوحي",
+					bs: "Tablet", tr: "Tablet", uk: "Планшет", ru: "Планшет"
+				},
+				speech: {
+					fr: "Je voudrais utiliser ma tablette.", en: "I would like to use my tablet.", de: "Ich möchte mein Tablet benutzen.", it: "Vorrei usare il mio tablet."
+				}
+			},
+			internet: {
+				label: {
+					fr: "Internet", en: "Internet", de: "Internet", it: "Internet",
+					es: "Internet", pt: "Internet", sq: "Internet", ar: "الإنترنت",
+					bs: "Internet", tr: "İnternet", uk: "Інтернет", ru: "Интернет"
+				},
+				speech: {
+					fr: "Je voudrais aller sur Internet.", en: "I would like to go online.", de: "Ich möchte ins Internet gehen.", it: "Vorrei navigare in Internet."
+				}
+			},
+			emails: {
+				label: {
+					fr: "E-mails", en: "Emails", de: "E-Mails", it: "E-mail",
+					es: "Correos electrónicos", pt: "E-mails", sq: "Postë elektronike", ar: "البريد الإلكتروني",
+					bs: "E-mailovi", tr: "E-postalar", uk: "Електронна пошта", ru: "Электронная почта"
+				},
+				speech: {
+					fr: "Je voudrais consulter mes e-mails.", en: "I would like to check my emails.", de: "Ich möchte meine E-Mails lesen.", it: "Vorrei controllare le mie e-mail."
+				}
+			},
+			messages: {
+				label: {
+					fr: "Messages", en: "Messages", de: "Nachrichten", it: "Messaggi",
+					es: "Mensajes", pt: "Mensagens", sq: "Mesazhe", ar: "الرسائل",
+					bs: "Poruke", tr: "Mesajlar", uk: "Повідомлення", ru: "Сообщения"
+				},
+				speech: {
+					fr: "Je voudrais consulter mes messages.", en: "I would like to check my messages.", de: "Ich möchte meine Nachrichten lesen.", it: "Vorrei controllare i miei messaggi."
+				}
+			},
+			appels_video: {
+				label: {
+					fr: "Appels vidéo", en: "Video calls", de: "Videoanrufe", it: "Videochiamate",
+					es: "Videollamadas", pt: "Videochamadas", sq: "Videotelefonata", ar: "مكالمات الفيديو",
+					bs: "Videopozivi", tr: "Görüntülü aramalar", uk: "Відеодзвінки", ru: "Видеозвонки"
+				},
+				speech: {
+					fr: "Je voudrais passer un appel vidéo.", en: "I would like to make a video call.", de: "Ich möchte einen Videoanruf machen.", it: "Vorrei fare una videochiamata."
+				}
+			},
+			photos: {
+				label: {
+					fr: "Regarder des photos", en: "Look at photos", de: "Fotos ansehen", it: "Guardare le foto",
+					es: "Ver fotos", pt: "Ver fotografias", sq: "Shikoj fotografi", ar: "مشاهدة الصور",
+					bs: "Gledanje fotografija", tr: "Fotoğraflara bakmak", uk: "Переглядати фотографії", ru: "Смотреть фотографии"
+				},
+				speech: {
+					fr: "Je voudrais regarder des photos.", en: "I would like to look at photos.", de: "Ich möchte Fotos ansehen.", it: "Vorrei guardare delle foto."
+				}
+			},
+			reseaux_sociaux: {
+				label: {
+					fr: "Réseaux sociaux", en: "Social media", de: "Soziale Medien", it: "Social network",
+					es: "Redes sociales", pt: "Redes sociais", sq: "Rrjete sociale", ar: "وسائل التواصل الاجتماعي",
+					bs: "Društvene mreže", tr: "Sosyal medya", uk: "Соціальні мережі", ru: "Социальные сети"
+				},
+				speech: {
+					fr: "Je voudrais consulter les réseaux sociaux.", en: "I would like to check social media.", de: "Ich möchte soziale Medien nutzen.", it: "Vorrei consultare i social network."
+				}
+			}
+		}
 	};
 
 
@@ -12360,6 +13842,12 @@ if (buttonMode === "image") {
 			homeHygieneButton:
 				translation.hygiene,
 
+			homeFoodButton:
+				FOOD_LEISURE_MENU_TRANSLATIONS[patientLanguage].food.toLocaleUpperCase(LANGUAGE_LOCALES[patientLanguage]),
+
+			homeLeisureButton:
+				FOOD_LEISURE_MENU_TRANSLATIONS[patientLanguage].leisure.toLocaleUpperCase(LANGUAGE_LOCALES[patientLanguage]),
+
 			homeEnvironmentButton:
 				translation.environment,
 
@@ -13856,7 +15344,119 @@ if (buttonMode === "image") {
 		}
 	}
 
+	/* =========================================
+	   ALIMENTATION / LOISIRS — NAVIGATION
+	   ========================================= */
+
+	let selectedFoodLeisureGroup = "food";
+	let selectedFoodLeisureCategory = null;
+
+	function createFoodLeisureButton(label, pictogram, action) {
+
+		const button = document.createElement("button");
+
+		button.type = "button";
+		button.setAttribute("aria-label", label);
+
+		if (buttonMode === "image") {
+
+			const image = document.createElement("img");
+
+			image.className = "button-pictogram";
+			image.src = pictogram;
+			image.alt = label;
+
+			button.appendChild(image);
+		}
+		else {
+			button.textContent = label.toLocaleUpperCase(
+				LANGUAGE_LOCALES[patientLanguage]
+			);
+		}
+
+		button.addEventListener("click", action);
+
+		return button;
+	}
+
+	function renderFoodLeisureCategories(group) {
+
+		const translation = FOOD_LEISURE_MENU_TRANSLATIONS[patientLanguage];
+		const container = document.getElementById(group + "CategoryButtons");
+
+		document.getElementById(group + "Title").textContent = translation[group];
+
+		container.innerHTML = "";
+
+		Object.keys(FOOD_LEISURE_CATEGORIES[group]).forEach(function(category) {
+
+			const button = createFoodLeisureButton(
+				translation[category],
+				FOOD_LEISURE_PICTOGRAM_BASE + category + ".jpg",
+				function() {
+					selectedFoodLeisureGroup = group;
+					selectedFoodLeisureCategory = category;
+					showScreen("foodLeisureDetailScreen");
+				}
+			);
+
+			container.appendChild(button);
+		});
+	}
+
+	function renderFoodLeisureDetail() {
+
+		const group = selectedFoodLeisureGroup;
+		const category = selectedFoodLeisureCategory;
+		const items = FOOD_LEISURE_CATEGORIES[group][category];
+
+		if (!items) {
+			return;
+		}
+
+		const translation = FOOD_LEISURE_MENU_TRANSLATIONS[patientLanguage];
+		const dictionary = group === "food"
+			? FOOD_ITEM_TRANSLATIONS
+			: LEISURE_ITEM_TRANSLATIONS;
+
+		const container = document.getElementById("foodLeisureDetailButtons");
+
+		document.getElementById("foodLeisureDetailTitle").textContent = translation[category];
+
+		container.innerHTML = "";
+
+		items.forEach(function(item) {
+
+			const entry = dictionary[category][item];
+
+			const button = createFoodLeisureButton(
+				entry.label[patientLanguage],
+				FOOD_LEISURE_PICTOGRAM_BASE + category + "/" + item + ".jpg",
+				function() {
+					speak(entry.speech[caregiverLanguage], caregiverLanguage);
+				}
+			);
+
+			container.appendChild(button);
+		});
+	}
+
+	function backFromFoodLeisureDetail() {
+
+		showScreen(selectedFoodLeisureGroup + "Screen");
+	}
+
 	function showScreen(screenId) {
+
+		if (screenId === "foodScreen") {
+			renderFoodLeisureCategories("food");
+		}
+		else if (screenId === "leisureScreen") {
+			renderFoodLeisureCategories("leisure");
+		}
+		else if (screenId === "foodLeisureDetailScreen") {
+			renderFoodLeisureDetail();
+		}
 
 		const selectedScreen = document.getElementById(screenId);
 
@@ -14966,7 +16566,7 @@ if (buttonMode === "image") {
 
 	• Une connexion Internet est nécessaire uniquement pour la première installation et pour les éventuelles mises à jour ultérieures.
 
-	• L'application est peu gourmande en stockage : moins de 5 Mo.
+	• L'application est peu gourmande en stockage.
 
 	• Après son installation, l'application peut fonctionner sans connexion Internet.
 
@@ -14996,7 +16596,7 @@ if (buttonMode === "image") {
 
 	Accéder à l'application ici :
 
-	https://wrelax1.github.io/voxhelp-3/
+	https://wrelax1.github.io/voxhelp-v33/
 
 	Sur IPHONE / IPAD
 
@@ -15053,7 +16653,7 @@ if (buttonMode === "image") {
 
 	• An Internet connection is required only for the initial installation and for future updates.
 
-	• The application uses very little storage: less than 5 MB.
+	• The application uses very little storage.
 
 	• Once installed, the application can work without an Internet connection.
 
@@ -15083,7 +16683,7 @@ if (buttonMode === "image") {
 
 	Open the application here:
 
-	https://wrelax1.github.io/voxhelp-3/
+	https://wrelax1.github.io/voxhelp-v33/
 
 	On IPHONE / IPAD
 
@@ -15140,7 +16740,7 @@ if (buttonMode === "image") {
 
 	• Eine Internetverbindung ist nur für die erste Installation und für spätere Aktualisierungen erforderlich.
 
-	• Die Anwendung benötigt sehr wenig Speicherplatz: weniger als 5 MB.
+	• Die Anwendung benötigt sehr wenig Speicherplatz.
 
 	• Nach der Installation kann die Anwendung ohne Internetverbindung verwendet werden.
 
@@ -15170,7 +16770,7 @@ if (buttonMode === "image") {
 
 	Öffnen Sie die Anwendung hier:
 
-	https://wrelax1.github.io/voxhelp-3/
+	https://wrelax1.github.io/voxhelp-v33/
 
 	Auf IPHONE / IPAD
 
@@ -15227,7 +16827,7 @@ if (buttonMode === "image") {
 
 	• Una connessione Internet è necessaria solo per la prima installazione e per gli eventuali aggiornamenti futuri.
 
-	• L'applicazione occupa pochissimo spazio: meno di 5 MB.
+	• L'applicazione occupa pochissimo spazio.
 
 	• Dopo l'installazione, l'applicazione può funzionare senza connessione Internet.
 
@@ -15257,7 +16857,7 @@ if (buttonMode === "image") {
 
 	Acceda all'applicazione qui:
 
-	https://wrelax1.github.io/voxhelp-3/
+	https://wrelax1.github.io/voxhelp-v33/
 
 	Su IPHONE / IPAD
 
@@ -15366,7 +16966,13 @@ if (buttonMode === "image") {
 			emailTranslation.subject;
 
 		shareEmailBody =
-			emailTranslation.body;
+					emailTranslation.body
+						.replace(/^[\t ]+/gm, "")
+						.trim()
+						.replace(
+							/\r?\n\r?\n/,
+							"\n\nhttps://wrelax1.github.io/voxhelp-v33/\n\n"
+						);
 
 
 		document.getElementById(
@@ -15381,10 +16987,70 @@ if (buttonMode === "image") {
 			shareEmailSubject;
 
 
-		document.getElementById(
-			"sharePreviewBody"
-		).textContent =
-			shareEmailBody;
+const previewBody =
+			document.getElementById("sharePreviewBody");
+
+		previewBody.replaceChildren();
+
+		const lines = shareEmailBody.split(/\r?\n/);
+
+		lines.forEach(function(line, index) {
+
+			const isHeading =
+				line === line.toUpperCase() &&
+				line !== line.toLowerCase();
+
+			const isPlatform =
+				/^(Sur|On|Auf|Su) (ANDROID|IPHONE \/ IPAD)$/.test(line);
+
+			const isClosing =
+				index === lines.length - 1 &&
+				line.trim() !== "";
+
+			if (line === "https://wrelax1.github.io/voxhelp-v33/") {
+
+				const link = document.createElement("a");
+
+				link.href = line;
+				link.textContent = line;
+				link.target = "_blank";
+				link.rel = "noopener noreferrer";
+				link.style.color = "#1565c0";
+				link.style.textDecoration = "underline";
+				link.style.fontWeight = "bold";
+
+				previewBody.appendChild(link);
+
+			} else if (
+				isHeading ||
+				isPlatform ||
+				isClosing
+			) {
+
+				const strong =
+					document.createElement("strong");
+
+				strong.textContent = line;
+
+				previewBody.appendChild(strong);
+
+			} else {
+
+				previewBody.appendChild(
+					document.createTextNode(line)
+				);
+
+			}
+
+			if (index < lines.length - 1) {
+
+				previewBody.appendChild(
+					document.createTextNode("\n")
+				);
+
+			}
+
+		});
 
 
 		preview.classList.remove(
@@ -15719,7 +17385,7 @@ async function updateAppVersion() {
             await caches.keys();
 
         const prefix =
-            "voxhelp" +
+            "legacy-voxhelp" +
             APP_VERSION.replace(/\./g, "") +
             "-c";
 
